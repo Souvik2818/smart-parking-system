@@ -1,5 +1,6 @@
 package com.parking.controller;
 
+import java.util.List;
 import java.util.Objects;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,10 +10,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.parking.model.User;
-import com.parking.request.UserPojo;
-import com.parking.service.UserService;
+import com.parking.request.UserinfoClientPojo;
+import com.parkingservice.UserService;
 
 @Controller
 public class UserController {
@@ -33,7 +36,7 @@ public class UserController {
 
 
 	@RequestMapping(value = "/createUser", method = RequestMethod.POST)
-	public ResponseEntity<?> createUser(@RequestBody UserPojo user) {
+	public ResponseEntity<?> createUser(@RequestBody UserinfoClientPojo user) {
 		user.setEnabled(0);
 		User userinstance = userService.saveUserData(user);
 		if (Objects.nonNull(userinstance)) {
@@ -43,5 +46,55 @@ public class UserController {
 		}
 	}
 
+	@RequestMapping("/getAllUsers")
+	public ResponseEntity<?> getAllUsers() {
+		List<User> users = userService.findAllUsers();
+		if (Objects.nonNull(users)) {
+			return new ResponseEntity<List<User>>(users, HttpStatus.OK);
+		} else {
+			return new ResponseEntity<String>("Not save", HttpStatus.BAD_REQUEST);
+		}
+	}
+	
+	@RequestMapping(value = "/getUserById_Ajax", method = RequestMethod.GET)
+	public ResponseEntity<?> getUser(@RequestParam("id") String id) {
+		
+		UserinfoClientPojo clientData = new UserinfoClientPojo();
+		clientData.setId(id);
+		User userinstance = userService.getUserById(clientData);
+		if (Objects.nonNull(userinstance)) {
+			return new ResponseEntity<User>(userinstance, HttpStatus.OK);
+		} else {
+			return new ResponseEntity<String>("Not save", HttpStatus.BAD_REQUEST);
+		}
+
+	}
+	
+	@RequestMapping(value = "/updateuser_Ajax", method = RequestMethod.PUT)
+	public ResponseEntity<?> updateUser(@RequestParam("id") String id, @RequestBody UserinfoClientPojo clientData) throws Exception {
+
+
+		clientData.setId(id);
+		User userinstance = userService.updateUser(clientData);
+		
+		if (Objects.nonNull(userinstance)) {
+			return new ResponseEntity<User>(userinstance, HttpStatus.OK);
+		} else {
+			return new ResponseEntity<String>("Not save", HttpStatus.BAD_REQUEST);
+		}
+	}
+
+	@RequestMapping(value = "/deleteUser_Ajax", method = RequestMethod.GET)
+	public ResponseEntity<?> deleteUser(@RequestParam("id") String id) {
+
+		UserinfoClientPojo clientData = new UserinfoClientPojo();
+		clientData.setId(id);
+		if (userService.deleteUser(clientData)) {
+			return new ResponseEntity<Boolean>(true, HttpStatus.OK);
+		} else {
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No User availabe in this ID");
+		}
+		
+	}
 	
 }
