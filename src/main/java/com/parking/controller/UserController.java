@@ -15,7 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.parking.model.User;
 import com.parking.request.UserinfoClientPojo;
-import com.parkingservice.UserService;
+import com.parking.service.UserService;
 
 @Controller
 public class UserController {
@@ -60,7 +60,7 @@ public class UserController {
 	public ResponseEntity<?> getUser(@RequestParam("id") String id) {
 		
 		UserinfoClientPojo clientData = new UserinfoClientPojo();
-		clientData.setId(id);
+		clientData.setIds(id);
 		User userinstance = userService.getUserById(clientData);
 		if (Objects.nonNull(userinstance)) {
 			return new ResponseEntity<User>(userinstance, HttpStatus.OK);
@@ -74,7 +74,7 @@ public class UserController {
 	public ResponseEntity<?> updateUser(@RequestParam("id") String id, @RequestBody UserinfoClientPojo clientData) throws Exception {
 
 
-		clientData.setId(id);
+		clientData.setIds(id);
 		User userinstance = userService.updateUser(clientData);
 		
 		if (Objects.nonNull(userinstance)) {
@@ -88,7 +88,7 @@ public class UserController {
 	public ResponseEntity<?> deleteUser(@RequestParam("id") String id) {
 
 		UserinfoClientPojo clientData = new UserinfoClientPojo();
-		clientData.setId(id);
+		clientData.setIds(id);
 		if (userService.deleteUser(clientData)) {
 			return new ResponseEntity<Boolean>(true, HttpStatus.OK);
 		} else {

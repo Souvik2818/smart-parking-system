@@ -12,7 +12,7 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import javax.persistence.JoinColumn;
 @Entity
-@Table(name="User")
+@Table(name="User_info")
 public class User implements Serializable{
 	
 
@@ -25,10 +25,13 @@ public class User implements Serializable{
 	@Id
 	@Column(name = "ID",length=100)
 	private String id=UUID.randomUUID().toString().toUpperCase();
+	
 	@Column(name = "firstName",length=20)
 	private String firstName;
+	
 	@Column(name = "lastName",length=20)
 	private String lastName;
+	
 	@Column(name = "middleName",length=20)
 	private String middleName;
 	

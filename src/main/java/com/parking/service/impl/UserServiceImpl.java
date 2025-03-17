@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import com.parking.model.User;
 import com.parking.repository.UserRepository;
 import com.parking.request.UserinfoClientPojo;
-import com.parkingservice.UserService;
+import com.parking.service.UserService;
 @Service
 public class UserServiceImpl implements UserService{
 
@@ -26,7 +26,7 @@ public class UserServiceImpl implements UserService{
 			return userRepository.save(userData);
 			
 		}catch (Exception e) {
-
+        e.printStackTrace();
           return null;
 		}
 	}
@@ -48,7 +48,7 @@ public class UserServiceImpl implements UserService{
 		
 		try {
 			
-			Optional<User> userOpt = userRepository.findById(userPojo.getId());
+			Optional<User> userOpt = userRepository.findById(userPojo.getIds());
 			if (userOpt.isPresent()) {
 				
 				return userOpt.get();
@@ -68,7 +68,7 @@ public class UserServiceImpl implements UserService{
 	@Override
 	public User updateUser(UserinfoClientPojo userPojo) {
 		try {
-			Optional<User> userOpt = userRepository.findById(userPojo.getId());
+			Optional<User> userOpt = userRepository.findById(userPojo.getIds());
 			if (userOpt.isPresent()) {
 				User userInstance = userOpt.get();
 				userInstance.setEmail(userPojo.getEmail());
@@ -96,7 +96,7 @@ public class UserServiceImpl implements UserService{
 	public boolean deleteUser(UserinfoClientPojo userPojo) {
 		
 		try {
-			Optional<User> userOpt = userRepository.findById(userPojo.getId());
+			Optional<User> userOpt = userRepository.findById(userPojo.getIds());
 			
 			if (userOpt.isPresent()) {
 				User userInstance = userOpt.get();

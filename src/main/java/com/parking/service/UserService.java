@@ -1,4 +1,4 @@
-package com.parkingservice;
+package com.parking.service;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import com.parking.request.UserinfoClientPojo;
 
 public interface UserService {
 
-	User saveUserData(UserinfoClientPojo userPojo);
+User saveUserData(UserinfoClientPojo userPojo);
 	
 	List<User> findAllUsers();
 	
@@ -16,6 +16,5 @@ public interface UserService {
 	User updateUser(UserinfoClientPojo userPojo);
 	
 	boolean deleteUser(UserinfoClientPojo userPojo);
-	
 	
 }

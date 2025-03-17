@@ -2,13 +2,7 @@ package com.parking.request;
 
 public class UserinfoClientPojo {
 
-	public String getId() {
-		return id;
-	}
 
-	public void setId(String id) {
-		this.id = id;
-	}
 
 	public String getFirstName() {
 		return firstName;
@@ -16,6 +10,14 @@ public class UserinfoClientPojo {
 
 	public void setFirstName(String firstName) {
 		this.firstName = firstName;
+	}
+
+	public String getIds() {
+		return ids;
+	}
+
+	public void setIds(String ids) {
+		this.ids = ids;
 	}
 
 	public String getLastName() {
@@ -120,5 +122,5 @@ public class UserinfoClientPojo {
 
 	private String gender;
 	
-	private String id;
+	private String ids;
 }
