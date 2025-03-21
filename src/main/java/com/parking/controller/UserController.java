@@ -29,13 +29,28 @@ public class UserController {
 		return "commons/home";
 	}
 	
+
 	@RequestMapping("/dashboard")
 	public String dashboard() {
 		return "admin/dashboard";
 	}
 
+	@RequestMapping("/addUser")
+	public String addUserModal() {
+		return "admin/modal/addUser";
+	}
 
-	@RequestMapping(value = "/createUser", method = RequestMethod.POST)
+	@RequestMapping("/manageusers")
+	public String manageModal() {
+		return "admin/Manageuser";
+	}
+
+	@RequestMapping("/updateUser")
+	public String updateUser() {
+		return "admin/modal/updateUser";
+	}
+
+	@RequestMapping(value = "/createUser_Ajax", method = RequestMethod.POST)
 	public ResponseEntity<?> createUser(@RequestBody UserinfoClientPojo user) {
 		user.setEnabled(0);
 		User userinstance = userService.saveUserData(user);

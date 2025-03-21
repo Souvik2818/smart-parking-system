@@ -1,10 +1,13 @@
 package com.parking.service.impl;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.parking.model.User;
@@ -109,6 +112,22 @@ public class UserServiceImpl implements UserService{
 		}catch (Exception e) {
 
 			return false ;		}
+	}
+	
+	@Override
+	public ResponseEntity<?> validateUser(UserinfoClientPojo userPojo) {
+		
+		User userInstance = userRepository.findByEmailAndPassword(userPojo.getUserName(),
+				userPojo.getPassword());
+
+		if (Objects.nonNull(userInstance)) {
+		
+			return new ResponseEntity<User>(userInstance, HttpStatus.OK);
+
+		} else {
+			System.out.println(userPojo.getUserName() );
+			return new ResponseEntity<String>("Invalid Credentials", HttpStatus.BAD_REQUEST);
+		}
 	}
 
 }
