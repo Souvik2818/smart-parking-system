@@ -9,13 +9,15 @@ import com.parking.request.BookingRequestPojo;
 
 public interface BookingService {
 
-	Booking createBooking(String userId, String slotId, String bookingTime ,String checkInTime, String checkOutTime, String status);
+	Booking createBooking(BookingRequestPojo Bookingpojo);
 
     List<Booking> getAllBookings();
 
-    Booking getBookingById(String id);
+    Booking getBookingById(BookingRequestPojo Bookingpojo);
 
-    Booking updateBooking(String id, String userId, String slotId, String bookingTime,String checkInTime, String checkOutTime, String status);
+    Booking updateBooking(BookingRequestPojo Bookingpojo);
 
-    boolean deleteBooking(String id);
+    boolean deleteBooking(BookingRequestPojo Bookingpojo);
+
+	
 }

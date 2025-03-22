@@ -14,7 +14,7 @@ public class ParkingSlot implements Serializable {
     private String slot_id=UUID.randomUUID().toString().toUpperCase();
     
 
-    @Column(name = "slot_number", unique=true, nullable = false) // Removed unique = true if not needed
+    @Column(name = "slot_number", unique=true, nullable = false) 
     private String slotNumber;
 
     @Column(name = "location", nullable = false) 
@@ -67,13 +67,5 @@ public class ParkingSlot implements Serializable {
         this.status = status;
     }
 
-    @Override
-    public String toString() {
-        return "ParkingSlot{" +
-                "slotId=" + slot_id +
-                ", slotNumber='" + slotNumber + '\'' +
-                ", location='" + location + '\'' +
-                ", status=" + status +
-                '}';
-    }
+    
 }

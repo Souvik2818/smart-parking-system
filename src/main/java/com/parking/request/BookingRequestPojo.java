@@ -2,7 +2,16 @@ package com.parking.request;
 
 public class BookingRequestPojo {
 
-    private String userId;
+	private String Id;
+    public String getId() {
+		return Id;
+	}
+
+	public void setId(String id) {
+		Id = id;
+	}
+
+	private String userId;
     private String slotId;
     private String bookingTime;
     private String checkInTime;

@@ -24,79 +24,64 @@ public class BookingController {
 	 @Autowired
 	    private BookingService bookingService;
 
-	 @PostMapping("/createBooking")
+	 @RequestMapping(value="/createBooking" ,method=RequestMethod.POST)
 	 public ResponseEntity<?> createBooking(@RequestBody BookingRequestPojo booking) {
-	     if (booking == null || booking.getUserId() == null || booking.getSlotId() == null || 
-	         booking.getCheckInTime() == null || booking.getCheckOutTime() == null || booking.getStatus() == null) {
-	         return new ResponseEntity<>("Invalid input: missing required fields", HttpStatus.BAD_REQUEST);
-	     }
+	    
+		 Booking bookinginstance = bookingService.createBooking(booking);
 
-	     Booking bookingInstance = bookingService.createBooking(
-	         booking.getUserId(), 
-	         booking.getSlotId(),
-	         booking.getBookingTime(),
-	         booking.getCheckInTime(), 
-	         booking.getCheckOutTime(), 
-	         booking.getStatus()
-	     );
-
-	     if (Objects.nonNull(bookingInstance)) {
-	         return new ResponseEntity<>(bookingInstance, HttpStatus.OK);
+	     if (Objects.nonNull(bookinginstance)) {
+	         return new ResponseEntity<Booking>(bookinginstance, HttpStatus.OK);
 	     } else {
-	         return new ResponseEntity<>("Booking could not be saved", HttpStatus.BAD_REQUEST);
+	         return new ResponseEntity<String>("Booking could not be saved", HttpStatus.BAD_REQUEST);
 	     }
 	 }
 
 
 	    @RequestMapping("/getAllBookings")
 	    public ResponseEntity<?> getAllBookings() {
-	        List<Booking> bookings = bookingService.getAllBookings();
-	        if (Objects.nonNull(bookings)) {
-	            return new ResponseEntity<>(bookings, HttpStatus.OK);
+	        List<Booking> slots = bookingService.getAllBookings();
+	        if (Objects.nonNull(slots)) {
+	            return new ResponseEntity<List<Booking>>(slots, HttpStatus.OK);
 	        } else {
-	            return new ResponseEntity<>("No bookings available", HttpStatus.BAD_REQUEST);
+	            return new ResponseEntity<String>("No slots available", HttpStatus.BAD_REQUEST);
 	        }
 	    }
 
 	    @RequestMapping(value = "/getBookingById_Ajax", method = RequestMethod.GET)
 	    public ResponseEntity<?> getBooking(@RequestParam("id") String id) {
+	    	
 	        BookingRequestPojo bookingData = new BookingRequestPojo();
-	        bookingData.setSlotId(id);
-	        Booking bookingInstance = bookingService.getBookingById(id);
+	        bookingData.setId(id);
+	        Booking bookingInstance = bookingService.getBookingById(bookingData);
 	        
 	        if (Objects.nonNull(bookingInstance)) {
-	            return new ResponseEntity<>(bookingInstance, HttpStatus.OK);
+	            return new ResponseEntity<Booking>(bookingInstance, HttpStatus.OK);
 	        } else {
-	            return new ResponseEntity<>("Not found", HttpStatus.BAD_REQUEST);
+	            return new ResponseEntity<String>("Not found", HttpStatus.BAD_REQUEST);
 	        }
 	    }
 
 	    @RequestMapping(value = "/updateBooking_Ajax", method = RequestMethod.PUT)
 	    public ResponseEntity<?> updateBooking(@RequestParam("id") String id, @RequestBody BookingRequestPojo bookingData) throws Exception {
-	        bookingData.setSlotId(id);
-	        Booking bookingInstance = bookingService.updateBooking(
-	            id, 
-	            bookingData.getUserId(), 
-	            bookingData.getSlotId(), 
-	            bookingData.getBookingTime(),
-	            bookingData.getCheckInTime(), 
-	            bookingData.getCheckOutTime(), 
-	            bookingData.getStatus()
-	        );
+	        
+	     bookingData.setId(id);
+	     Booking bookinginstance = bookingService.updateBooking(bookingData);
 
-	        if (Objects.nonNull(bookingInstance)) {
-	            return new ResponseEntity<>(bookingInstance, HttpStatus.OK);
+	        if (Objects.nonNull(bookinginstance)) {
+	            return new ResponseEntity<Booking>(bookinginstance, HttpStatus.OK);
 	        } else {
-	            return new ResponseEntity<>("Update failed", HttpStatus.BAD_REQUEST);
+	            return new ResponseEntity<String>("Update failed", HttpStatus.BAD_REQUEST);
 	        }
 	    }
 
 	    @RequestMapping(value = "/deleteBooking_Ajax", method = RequestMethod.GET)
 	    public ResponseEntity<?> deleteBooking(@RequestParam("id") String id) {
 	       
+	    	BookingRequestPojo bookingData = new BookingRequestPojo();
+	    	bookingData.setId(id);
 	        
-	        if (bookingService.deleteBooking(id)) {
-	            return new ResponseEntity<>(true, HttpStatus.OK);
+	        if (bookingService.deleteBooking(bookingData)) {
+	            return new ResponseEntity<Boolean>(true, HttpStatus.OK);
 	        } else {
 	            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No booking available with this ID");
 	        }

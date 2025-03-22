@@ -1,47 +1,95 @@
 package com.parking.controller;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.parking.model.ParkingSlot;
-import com.parking.service.ParkingSlotService;
+import com.parking.model.User;
+import com.parking.request.ParkingSlotPojo;
+import com.parking.request.UserinfoClientPojo;
+import com.parking.service.ParkingService;
+import com.parking.service.UserService;
 
-@RestController
-@RequestMapping("/parking")
+
+@Controller
 
 public class ParkingSlotController {
-
+	
 	@Autowired
-    private ParkingSlotService parkingSlotService;
+	private ParkingService parkingService;
+	
+	@RequestMapping(value = "/createParking", method = RequestMethod.POST)
+	public ResponseEntity<?> createParking(@RequestBody ParkingSlotPojo Parking) {
+		
+	  ParkingSlot parkinginstance = parkingService.saveParkingData(Parking);
+		if (Objects.nonNull(parkinginstance)) {
+			return new ResponseEntity<ParkingSlot>(parkinginstance, HttpStatus.OK);
+		} else {
+			return new ResponseEntity<String>("Not save", HttpStatus.BAD_REQUEST);
+		}
+	}
+	
+	@RequestMapping("/getAllParking")
+	public ResponseEntity<?> getAllParkingSlot() {
+		List<ParkingSlot> parking = parkingService.findAllParkingSlot();
+		if (Objects.nonNull(parking)) {
+			return new ResponseEntity<List<ParkingSlot>>(parking, HttpStatus.OK);
+		} else {
+			return new ResponseEntity<String>("Not save", HttpStatus.BAD_REQUEST);
+		}
+	}
+	
+	@RequestMapping(value = "/getParkingById_Ajax", method = RequestMethod.GET)
+	public ResponseEntity<?> getParking(@RequestParam("id") String id) {
+		
+		ParkingSlotPojo clientData = new ParkingSlotPojo();
+		clientData.setSlot_ids(id);
+		ParkingSlot parkinginstance = parkingService.getParkingSlotById(clientData);
+		if (Objects.nonNull(parkinginstance)) {
+			return new ResponseEntity<ParkingSlot>(parkinginstance, HttpStatus.OK);
+		} else {
+			return new ResponseEntity<String>("Not save", HttpStatus.BAD_REQUEST);
+		}
 
-    @GetMapping("/getAllslots")
-    public List<ParkingSlot> getAllSlots() {
-        return parkingSlotService.getAllSlots();
-    }
+	}
 
-    
-    @GetMapping("/slots/{id}")
-    public Optional<ParkingSlot> getSlotById(@PathVariable String id) {
-        return parkingSlotService.getSlotById(id);
-    }
+	
+	@RequestMapping(value = "/updateParking_Ajax", method = RequestMethod.PUT)
+	public ResponseEntity<?> updateParking(@RequestParam("id") String id, @RequestBody ParkingSlotPojo clientData) throws Exception {
 
-    @PostMapping("/slots")
-    public ParkingSlot createSlot(@RequestBody ParkingSlot slot) {
-        return parkingSlotService.saveSlot(slot);
-    }
 
-    @DeleteMapping("/Deleteslots/{id}")
-    public void deleteSlot(@PathVariable String id) {
-        parkingSlotService.deleteSlot(id);
-    }
+		clientData.setSlot_ids(id);
+		ParkingSlot parkinginstance = parkingService.updateParkingSlot(clientData);
+		
+		if (Objects.nonNull(parkinginstance)) {
+			return new ResponseEntity<ParkingSlot>(parkinginstance, HttpStatus.OK);
+		} else {
+			return new ResponseEntity<String>("Not save", HttpStatus.BAD_REQUEST);
+		}
+	}
 
+	@RequestMapping(value = "/deleteParking_Ajax", method = RequestMethod.GET)
+	public ResponseEntity<?> deleteParkingSlot(@RequestParam("id") String id) {
+
+		ParkingSlotPojo clientData = new ParkingSlotPojo();
+		clientData.setSlot_ids(id);
+		if (parkingService.deleteParkingSlot(clientData)) {
+			return new ResponseEntity<Boolean>(true, HttpStatus.OK);
+		} else {
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No Parking availabe in this ID");
+		}
+		
+	}
 }
+
+
