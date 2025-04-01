@@ -12,23 +12,25 @@
 				</a>
 					<div class="collapse" id="usermngmnt">
 						<ul class="nav nav-collapse">
-							<li><a href="#"> <span class="sub-item" id="manageuser">Manage
-										User</span>
-							</a></li>
+						
+							<li class="nav-item"><a href=#> <i
+						class="fas fa-ticket-alt"></i>
+						<p id="manageUserData">Manage User</p>
+				</a></li>
 						</ul>
 					</div></li>
 				<li class="nav-item"><a href=#> <i
 						class="fas fa-ticket-alt"></i>
-						<p id="manageTanent">Manage Booking</p>
+						<p id="managebooking">Manage Booking</p>
 				</a></li>
 
 				<li class="nav-item"><a data-toggle="collapse" href="#room">
 						<i class="fas fa-hotel"></i>
-						<p>slot</p> <span class="caret"></span>
+						<p>Rooms</p> <span class="caret"></span>
 				</a>
 					<div class="collapse" id="room">
 						<ul class="nav nav-collapse">
-							<li><a href="#"> <span id="manageroom" class="sub-item">MASTER-SLOT</span>
+							<li><a href="#"> <span id="manageroom" class="sub-item">MASTER-ROOM</span>
 							</a></li>
 						
 						</ul>
