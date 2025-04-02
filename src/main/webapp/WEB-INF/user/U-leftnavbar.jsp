@@ -7,12 +7,14 @@
 						class="avatar-img rounded-circle">
 				</div>
 				<div class="info">
-					<a data-toggle="collapse" href="#" aria-expanded="true"> <span>
-							Rakesh Kumar <span class="user-level">User</span>
-					</span>
-					</a>
-				</div>
-			</div>
+									<a data-toggle="collapse" href="#" aria-expanded="true"> 
+										<span>
+											<span id="profileUserName">Guest</span> 
+											<span class="user-level" id="profileUserRole">User</span>
+										</span>
+									</a>
+								</div>
+								</div>
 			<ul class="nav nav-primary">
 				<li class="nav-item active"><a href="/home"> <i
 						class="fas fa-home"></i>
@@ -27,3 +29,17 @@
 		</div>
 	</div>
 </div>
+
+<script>
+			$(document).ready(function () {
+				let userName = localStorage.getItem("userName");
+				let userRole = localStorage.getItem("role");
+
+				if (userName) {
+					$("#profileUserName").text(userName);
+				}
+				if (userRole) {
+					$("#profileUserRole").text(userRole);
+				}
+			});
+		</script>

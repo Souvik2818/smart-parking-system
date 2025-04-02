@@ -85,10 +85,10 @@ function deleteUser(obj) {
 function updateUser() {
 
 	var reqData = {
-			role : $("#role").val(),//
-			firstName : $("#fname").val(),//
-			middleName : $("#mname").val(),//
-			lastName : $("#lname").val(),//
+			role : $("#role").val(),
+			firstName : $("#fname").val(),
+			middleName : $("#middleName").val(),
+			lastName : $("#lname").val(),
 			email : $("#email").val(),
 			password : $("#password").val(),
 			dob : $("#dob").val(),
@@ -142,8 +142,9 @@ function getUserDetails(userId){
 }
 function saveUser() {
 	var reqData = {
-			role : $("#roledata").val(),
+			role : $("#role1").val(),
 			firstName : $("#fname").val(),
+			middleName: $("#middleName").val(),
 			lastName : $("#lname").val(),
 			userName : $("#userName").val(),
 			email : $("#email").val(),
@@ -151,6 +152,7 @@ function saveUser() {
 			dob : $("#dob").val(),
 			mobile : $("#mobile").val(),
 			gender : $("#gender").val()
+			
 			
 		}
 	

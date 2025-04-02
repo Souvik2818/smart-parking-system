@@ -19,7 +19,7 @@
 						</select>
 					</div>
 					<div class="form-group">
-						<label for="exampleInputEmail1">User Name </label> <input
+						<label for="exampleInputEmail1">Enter Your E-mail </label> <input
 							type="email" class="form-control" id="username"
 							aria-describedby="emailHelp" placeholder="Enter UserName">
 						<small id="emailHelp" class="form-text text-muted">We'll
@@ -34,7 +34,7 @@
 						<button type="submit" class="btn btn-primary" id='loginbtn'>Submit</button>
 					</div>
 					<div style="padding-top: 13px;">
-						<button type="submit" class="btn btn-primary" id='usersignup'>
+						<button type="submit" class="btn btn-success" id='usersignup'>
 							SIGNUP</button>
 					</div>
 
@@ -55,13 +55,26 @@
 $("#usersignup").click(function() {
 
  	$(".modalSpace").load("/addUser", function() {
-	 	$("#addUser").modal();
+	 	let res=$("#addUser").modal();
 		$("#btnSave").click(function() {
-			saveUser();
+			
+			if(addUserValidation()){
+				saveUser();
+			}
+			
 		});  
 		
 	}); 
 });
+
+
+
+//Email validation
+function validateEmail(email) {
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+    return emailRegex.test(email);
+}
+
 
 	$(function() {
 		$(".btn").click(function() {
@@ -106,7 +119,7 @@ function loginValidation() {
 	  }
 
 	if ($("#username").val() == "") {
-	    alert("Please Provide userName");
+	    alert("Please Provide Your E-mail");
 	    return false;
 	  }
 
@@ -128,6 +141,7 @@ function loginValidation() {
 			userName : $("#username").val(),
 			password : $("#password").val()
 		}
+		console.log(JSON.stringify(reqData));
 		$.ajax({
 			type : "POST",
 			url : "login",
@@ -139,6 +153,7 @@ function loginValidation() {
 				console.log(JSON.stringify(response));
 				localStorage.setItem("userId", response.id);
 				localStorage.setItem("role", response.role);
+				localStorage.setItem("userName", response.userName);
 								
 				if($("#role").val()=='ADMIN'){
 					var surl = '<%=request.getContextPath()%>/home';

@@ -70,10 +70,11 @@
 										<div class="user-box">
 											<div class="avatar-lg"><img src="../assets/img/profile.jpg" alt="image profile" class="avatar-img rounded"></div>
 											<div class="u-text">
-												<h4>Rakesh Kumar</h4>
-												<p class="text-muted">Admin</p><a href="#" class="btn btn-xs btn-secondary btn-sm">View Profile</a>
-											</div>
-										</div>
+																						<h4 id="profileUserName1">Guest</h4>
+																					    <p class="text-muted" id="profileUserRole1">User</p>
+																				        <a href="#" class="btn btn-xs btn-secondary btn-sm">View Profile</a>
+																						</div>
+																					</div>
 									</li>
 									<li>
 										<div class="dropdown-divider"></div>
@@ -89,3 +90,17 @@
 			</nav>
 			<!-- End Navbar -->
 		</div>
+		
+		<script>
+					$(document).ready(function () {
+						let userName = localStorage.getItem("userName");
+						let userRole = localStorage.getItem("role");
+
+						if (userName) {
+							$("#profileUserName1").text(userName);
+						}
+						if (userRole) {
+							$("#profileUserRole1").text(userRole);
+						}
+					});
+				</script>

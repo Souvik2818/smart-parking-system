@@ -3,6 +3,8 @@ package com.parking.controller;
 import java.util.List;
 import java.util.Objects;
 
+import javax.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -51,16 +53,18 @@ public class UserController {
 	}
 
 	@RequestMapping(value = "/createUser_Ajax", method = RequestMethod.POST)
-	public ResponseEntity<?> createUser(@RequestBody UserinfoClientPojo user) {
-		user.setEnabled(0);
-		User userinstance = userService.saveUserData(user);
-		if (Objects.nonNull(userinstance)) {
-			return new ResponseEntity<User>(userinstance, HttpStatus.OK);
-		} else {
-			return new ResponseEntity<String>("Not save", HttpStatus.BAD_REQUEST);
-		}
+	public ResponseEntity<?> createUser(@Valid @RequestBody UserinfoClientPojo user) {
+	    user.setEnabled(0);
+	    
+	    User userinstance = userService.saveUserData(user);
+	    
+	    if (Objects.nonNull(userinstance)) {
+	        return new ResponseEntity<>(userinstance, HttpStatus.OK);
+	    } else {
+	        return new ResponseEntity<>("Not saved", HttpStatus.BAD_REQUEST);
+	    }
 	}
-
+	
 	@RequestMapping("/getAllUsers")
 	public ResponseEntity<?> getAllUsers() {
 		List<User> users = userService.findAllUsers();

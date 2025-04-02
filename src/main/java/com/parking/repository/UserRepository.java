@@ -8,7 +8,7 @@ import com.parking.model.User;
 @Repository
 public interface UserRepository extends JpaRepository<User, String> {
 
-	User findByEmailAndPassword(String email, String password);
+	User findByEmailAndPasswordAndRole(String email, String passworda, String role);
 
 	User findByUserNameAndPasswordAndEnabled(String email, String password, Integer enabled);
 

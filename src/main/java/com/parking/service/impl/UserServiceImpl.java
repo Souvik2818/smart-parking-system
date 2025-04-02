@@ -22,7 +22,7 @@ public class UserServiceImpl implements UserService{
 	
 	@Override
 	public User saveUserData(UserinfoClientPojo userPojo) {
-		
+		System.out.println(userPojo.getMiddleName());
 		try {
 			User userData = new User();
 			BeanUtils.copyProperties(userPojo, userData);
@@ -116,16 +116,14 @@ public class UserServiceImpl implements UserService{
 	
 	@Override
 	public ResponseEntity<?> validateUser(UserinfoClientPojo userPojo) {
-		
-		User userInstance = userRepository.findByEmailAndPassword(userPojo.getUserName(),
-				userPojo.getPassword());
+		User userInstance = userRepository.findByEmailAndPasswordAndRole(userPojo.getUserName(),
+				userPojo.getPassword(),userPojo.getRole());
 
 		if (Objects.nonNull(userInstance)) {
 		
 			return new ResponseEntity<User>(userInstance, HttpStatus.OK);
 
 		} else {
-			System.out.println(userPojo.getUserName() );
 			return new ResponseEntity<String>("Invalid Credentials", HttpStatus.BAD_REQUEST);
 		}
 	}

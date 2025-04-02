@@ -1,23 +1,22 @@
 package com.parking.request;
 
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
+import javax.validation.constraints.Size;
+
+import org.springframework.lang.NonNull;
+
 public class UserinfoClientPojo {
 
-
-
+	
 	public String getFirstName() {
 		return firstName;
 	}
 
 	public void setFirstName(String firstName) {
 		this.firstName = firstName;
-	}
-
-	public String getIds() {
-		return ids;
-	}
-
-	public void setIds(String ids) {
-		this.ids = ids;
 	}
 
 	public String getLastName() {
@@ -100,27 +99,52 @@ public class UserinfoClientPojo {
 		this.gender = gender;
 	}
 
+	@NotBlank(message = "User Name is required.")
+	private String userName;
+	@NotBlank(message = "First Name is required.")
 	private String firstName;
 
+	@NotBlank(message = "Middle Name is required.")
+	private String middleName;
+
+	@NotBlank(message = "Last Name is required.")
 	private String lastName;
 
-	private String middleName;
-	
+	@NotBlank(message = "Role is required.")
 	private String role;
-	
+
 	private Integer enabled;
 
-	private String userName;
-	
+
+
+	@NotBlank(message = "Email is required.")
+	@Email(message = "Invalid email format.")
 	private String email;
 
+	@NotBlank(message = "Password is required.")
+	@Size(min = 6, message = "Password must be at least 6 characters long.")
 	private String password;
 
+	@NotBlank(message = "Date of Birth is required.")
+	@Pattern(regexp = "\\d{4}-\\d{2}-\\d{2}", message = "Date of Birth must be in DD-MM-YYYY format.")
 	private String dob;
+
+	@NotBlank(message = "Mobile is required.")
 	
 	private String mobile;
 
+	@NotBlank(message = "Gender is required.")
 	private String gender;
-	
 	private String ids;
+	
+	
+	
+	public String getIds() {
+		return ids;
+	}
+
+	public void setIds(String ids) {
+		this.ids = ids;
+	}
+
 }

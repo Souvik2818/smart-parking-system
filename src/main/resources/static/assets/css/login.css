@@ -493,14 +493,14 @@ a.btn-goback:hover {
 
 body{
          /*  background-image: url("https://cdn.pixabay.com/photo/2019/09/24/16/05/storm-4501645_1280.jpg"); */
-          background-image: url("../img/download.jpg");
+         background-image: url(../img/download.jpg);
         /*   background-repeat: no-repeat, repeat; */
-          background-repeat: repeat;
+          background-repeat: no-repeat;
          /*  background-position: center; Center the image */
           background-size: cover; /* Resize the background image to cover the entire container */
           padding-top: 50px;
           
-     background-size: 691px;
+     background-size: cover;
 
           
         }
@@ -528,4 +528,6 @@ body{
         
        
 }
+
+
         
