@@ -22,6 +22,7 @@ public class HomeController {
 		return "commons/login";
 	}
 	
+	
 	@RequestMapping("/user/home")
 	public String userDashboard() {
 		return "user/U-home";

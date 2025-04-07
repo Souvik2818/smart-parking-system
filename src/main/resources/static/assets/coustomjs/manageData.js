@@ -7,7 +7,6 @@ $(document).ready(function() {
 	
 	$("#manageUserData").click(function() {
 		
-		alert('manageuser');
 		$(".modalSpace1").load("/manageusers", function() {
 			getUserData();
 		});

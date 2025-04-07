@@ -21,6 +21,7 @@ function getUserData() {
 }
 function generateUserTable(userJson) {
 	loadUserTable(userJson);
+	console.log(userJson);
 }
 
 function loadUserTable(userJson) {
@@ -30,10 +31,11 @@ function loadUserTable(userJson) {
 		tableHTML += '<tr>'+
 						'<td>'+sl+'</td>'+
 						'<td>'+item.firstName+'</td>'+
+						'<td>'+item.mobile+'</td>'+
 						'<td>'+item.email+'</td>'+
 						'<td>'+item.role+'</td>'+			
 						'<td><a href="javascript:" title="Edit" class="text-warning us_edit_btn" data_id="'+item.id+'"><i class="fa fa-edit"></i></a> &nbsp;&nbsp;&nbsp; '+		
-						'<a href="javascript:" title="Delete" class="text-danger  us_delete_btn" data_id="'+item.id+'"><i class="fa fa-trash"></i></a>'+
+						'<a href="javascript:" title="Delete" class="text-danger us_delete_btn" data_id="'+item.id+'"><i class="fa fa-trash "></i></a>'+
 						'</td>'+
 					'</tr>';
 		sl=sl+1;
@@ -47,8 +49,12 @@ function loadUserTable(userJson) {
 	$(".us_edit_btn").unbind("click");
 	$(".us_edit_btn").click(function(){openUpdateUserModal(this);});
 	
+	
 	$(".us_delete_btn").unbind("click");
-	$(".us_delete_btn").click(function(){deleteUser(this);});
+    $(".us_delete_btn").click(function(){
+		console.log("delete");
+		deleteUser(this);});
+
 }
 
 function openUpdateUserModal(obj){
@@ -56,6 +62,7 @@ function openUpdateUserModal(obj){
 		getUserDetails($(obj).attr('data_id'));
 		$("#updateUser").modal();
 		$("#submit_upd_Btn").click(function() {
+			console.log("you click delete...");
 			updateUser();
 		});
 	});
@@ -74,6 +81,7 @@ function deleteUser(obj) {
 		},
 		contentType : 'application/json',
 		success : function(response) {
+			$(obj).closest('tr').remove();
 			alert("User Deleted Successfully, Thank You...");
 			getUserData();
 		},
@@ -85,10 +93,12 @@ function deleteUser(obj) {
 function updateUser() {
 
 	var reqData = {
-			role : $("#role").val(),
+			role : $("#role").val(),//
 			firstName : $("#fname").val(),
-			middleName : $("#middleName").val(),
+			middleName:$("#mname").val(),
 			lastName : $("#lname").val(),
+			userName : $("#Uname").val(),
+			enabled: 0,
 			email : $("#email").val(),
 			password : $("#password").val(),
 			dob : $("#dob").val(),
@@ -104,13 +114,26 @@ function updateUser() {
 			data : JSON.stringify(reqData),
 			contentType : 'application/json',
 			success : function(response) {
+				console.log(reqData);
+				console.log(response);
 				alert("User Update Successfully, Thank You...");
 				$("#updateUser").modal("hide");
 				getUserData();
 			},
 			error : function(xhr, status, error) {
-				alert('User Not update Sucessfully');
-				$("#updateUser").modal("hide");
+				if (xhr.status === 400) { // Validation errors
+					let errors = xhr.responseJSON;
+					console.log("Validation Errors:", errors); 
+					$(".error-message").text(""); // Clear previous errors
+					console.log("Received errors:", errors);
+
+					$.each(errors, function (key, value) {
+						console.log(value);
+						$("#" + key + "Error").text(value); // Show errors next to fields
+					});
+				} else {
+					alert(xhr.responseJSON.error || "An error occurred. Please try again.");
+				}
 			}
 		})
 }
@@ -125,6 +148,7 @@ function getUserDetails(userId){
 		success : function(response) {
 		selectedUser = response;
 			$('#role').val(response.role);
+			$('#Uname').val(response.userName);
 			$('#fname').val(response.firstName);
 			$('#mname').val(response.middleName);
 			$('#lname').val(response.lastName);
@@ -142,17 +166,17 @@ function getUserDetails(userId){
 }
 function saveUser() {
 	var reqData = {
-			role : $("#role1").val(),
 			firstName : $("#fname").val(),
-			middleName: $("#middleName").val(),
+			middleName:$("#mname").val(),
 			lastName : $("#lname").val(),
 			userName : $("#userName").val(),
+			enabled: 0,
+			role: "USER",
 			email : $("#email").val(),
 			password : $("#passworddata").val(),
 			dob : $("#dob").val(),
 			mobile : $("#mobile").val(),
 			gender : $("#gender").val()
-			
 			
 		}
 	
@@ -177,9 +201,19 @@ function saveUser() {
 			/*	getUserData();*/
 			},
 			error : function(xhr, status, error) {
-				alert('User Not Add Sucessfully');
-				$("#addUser").modal("hide");
-				getUserData()
+				if (xhr.status === 400) { // Validation errors
+					let errors = xhr.responseJSON;
+					console.log("Validation Errors:", errors); 
+					$(".error-message").text(""); // Clear previous errors
+					console.log("Received errors:", errors);
+
+					$.each(errors, function (key, value) {
+						console.log(key);
+						$("#" + key + "Error").text(value); // Show errors next to fields
+					});
+				} else {
+					alert(xhr.responseJSON.error || "An error occurred. Please try again.");
+				}
 			}
 		})
 		

@@ -16,9 +16,9 @@
 								<tr>
 									<th>Sl No</th>
 									<th>Name</th>
+									<th>Mobile Number</th>
 									<th>Email</th>
-									<th>Type</th>
-									<th>Options</th>
+									<th>Role</th>
 								</tr>
 							</thead>
 							<tbody></tbody>
