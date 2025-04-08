@@ -16,7 +16,7 @@
 								</div>
 								</div>
 			<ul class="nav nav-primary">
-				<li class="nav-item active"><a href="/home"> <i
+				<li class="nav-item active"><a href="#"> <i
 						class="fas fa-home"></i>
 						<p>Dashboard</p>
 				</a></li>

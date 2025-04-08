@@ -103,7 +103,7 @@ function addUserValidation() {
 	  
     if ($("#middleName ").val() == "") {
 	    alert("Please Provide Your Middle Name");
-	    return false;
+	    return true;
 	  }
 
 	if ($("#lname").val() == "") {

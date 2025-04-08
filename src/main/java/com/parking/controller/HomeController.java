@@ -22,7 +22,27 @@ public class HomeController {
 		return "commons/login";
 	}
 	
+	@RequestMapping("/index")
+	public String showHomePage() {
+	    return "home/index";  
+	}
 	
+	@RequestMapping("/about")
+	public String showAboutPage() {
+	    return "home/aboutus"; // Resolves to /WEB-INF/home/aboutus.jsp
+	}
+
+	@RequestMapping("/services")
+	public String showServicesPage() {
+	    return "home/services"; // maps to /WEB-INF/home/services.jsp
+	}
+
+	@RequestMapping("/contact")
+	public String contactPage() {
+	    return "home/contactus"; // maps to /WEB-INF/home/contactus.jsp
+	}
+
+        
 	@RequestMapping("/user/home")
 	public String userDashboard() {
 		return "user/U-home";

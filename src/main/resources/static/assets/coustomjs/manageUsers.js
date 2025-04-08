@@ -47,12 +47,15 @@ function loadUserTable(userJson) {
 	table = $('#userList').DataTable();
 	
 	$(".us_edit_btn").unbind("click");
-	$(".us_edit_btn").click(function(){openUpdateUserModal(this);});
+	
+	$(".us_edit_btn").click(function(){
+		alert("update");
+		openUpdateUserModal(this);});
 	
 	
 	$(".us_delete_btn").unbind("click");
     $(".us_delete_btn").click(function(){
-		console.log("delete");
+		alert("delete");
 		deleteUser(this);});
 
 }
@@ -208,7 +211,7 @@ function saveUser() {
 					console.log("Received errors:", errors);
 
 					$.each(errors, function (key, value) {
-						console.log(key);
+						alert(value);
 						$("#" + key + "Error").text(value); // Show errors next to fields
 					});
 				} else {

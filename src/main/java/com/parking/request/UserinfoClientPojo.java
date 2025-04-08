@@ -104,7 +104,7 @@ public class UserinfoClientPojo {
 	@NotBlank(message = "First Name is required.")
 	private String firstName;
 
-	@NotBlank(message = "Middle Name is required.")
+
 	private String middleName;
 
 	@NotBlank(message = "Last Name is required.")
@@ -130,7 +130,7 @@ public class UserinfoClientPojo {
 	private String dob;
 
 	@NotBlank(message = "Mobile is required.")
-	
+	@Pattern(regexp="\\d{10}",message="number must be 10 digit")
 	private String mobile;
 
 	@NotBlank(message = "Gender is required.")

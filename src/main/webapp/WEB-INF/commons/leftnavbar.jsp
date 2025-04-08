@@ -26,11 +26,11 @@
 
 				<li class="nav-item"><a data-toggle="collapse" href="#room">
 						<i class="fas fa-hotel"></i>
-						<p>Rooms</p> <span class="caret"></span>
+						<p>Slots</p> <span class="caret"></span>
 				</a>
 					<div class="collapse" id="room">
 						<ul class="nav nav-collapse">
-							<li><a href="#"> <span id="manageroom" class="sub-item">MASTER-ROOM</span>
+							<li><a href="#"> <span id="manageroom" class="sub-item">Parking-Slots</span>
 							</a></li>
 						
 						</ul>
