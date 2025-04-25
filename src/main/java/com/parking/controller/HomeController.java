@@ -41,8 +41,7 @@ public class HomeController {
 	public String contactPage() {
 	    return "home/contactus"; // maps to /WEB-INF/home/contactus.jsp
 	}
-
-        
+	    
 	@RequestMapping("/user/home")
 	public String userDashboard() {
 		return "user/U-home";

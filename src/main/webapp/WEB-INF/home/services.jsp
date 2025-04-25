@@ -3,84 +3,93 @@
 <html lang="en">
 <head>
     <title>A&S Parking Services - Services</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-             background-image: url("/assets/img/download5.jpg");
-            background-size: cover;
-            color: white;
-        }
+	<style>
+	    html, body {
+	        height: 100%;
+	        margin: 0;
+	        padding: 0;
+	        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	        background-image: url("/assets/img/download2.jpg");
+	        background-size: cover;
+	        background-repeat: no-repeat;
+	        background-attachment: fixed;
+	        background-position: center;
+	        color: white;
+	        display: flex;
+	        flex-direction: column;
+	    }
 
-        header {
-            background: linear-gradient(to right, #800000, #a52a2a);
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: white;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-        }
+	    body > * {
+	        flex-shrink: 0;
+	    }
 
-        header h1 {
-            margin: 0;
-        }
+	    header {
+	        background: linear-gradient(to right, #800000, #a52a2a);
+	        padding: 20px 40px;
+	        display: flex;
+	        justify-content: space-between;
+	        align-items: center;
+	        color: white;
+	        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+	    }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
+	    header h1 {
+	        margin: 0;
+	    }
 
-        nav a:hover {
-            color: #ffd700;
-        }
+	    nav a {
+	        color: white;
+	        text-decoration: none;
+	        margin-left: 20px;
+	        font-weight: 500;
+	        transition: color 0.3s;
+	    }
 
-        .container {
-            max-width: 900px;
-            margin: 100px auto;
-            padding: 40px;
-            background: rgba(0, 0, 0, 0.6);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
+	    nav a:hover {
+	        color: #ffd700;
+	    }
 
-        h2 {
-            text-align: center;
-            font-size: 36px;
-            margin-bottom: 20px;
-            color: #ffd700;
-        }
+	    .container {
+	        max-width: 900px;
+	        margin: 40px auto;
+	        padding: 40px;
+	        background: rgba(0, 0, 0, 0.6);
+	        border-radius: 16px;
+	        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+	        flex-grow: 1;
+	    }
 
-        .service {
-            margin: 30px 0;
-        }
+	    h2 {
+	        text-align: center;
+	        font-size: 36px;
+	        margin-bottom: 20px;
+	        color: #ffd700;
+	    }
 
-        .service h3 {
-            color: #fff;
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
+	    .service {
+	        margin: 30px 0;
+	    }
 
-        .service p {
-            font-size: 16px;
-            line-height: 1.6;
-            color: #ddd;
-        }
+	    .service h3 {
+	        color: #fff;
+	        font-size: 24px;
+	        margin-bottom: 10px;
+	    }
 
-        footer {
-            background-color: rgba(51, 51, 51, 0.85);
-            color: white;
-            text-align: center;
-            padding: 15px;
-            position: fixed;
-            width: 100%;
-            bottom: 0;
-        }
-    </style>
+	    .service p {
+	        font-size: 16px;
+	        line-height: 1.6;
+	        color: #ddd;
+	    }
+
+	    footer {
+	        background-color: rgba(51, 51, 51, 0.85);
+	        color: white;
+	        text-align: center;
+	        padding: 15px;
+	    }
+	</style>
+
 </head>
 <body>
 
@@ -92,7 +101,7 @@
         <a href="/services">Services</a>
         <a href="contact">Contact Us</a>
         <a href="/">Login</a>
-        <a href="/logout">Logout</a>
+        
     </nav>
 </header>
 

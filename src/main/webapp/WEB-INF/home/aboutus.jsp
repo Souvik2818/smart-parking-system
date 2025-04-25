@@ -8,7 +8,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-              background-image: url("/assets/img/download3.jpg");
+              background-image: url("/assets/img/aboutus.jpg");
             background-size: cover;
             color: #fff;
         }
@@ -83,7 +83,7 @@
         <a href="/services">Services</a>
         <a href="contact">Contact</a>
         <a href="/">Login</a>
-        <a href="/logout">Logout</a>
+       
     </nav>
 </header>
 

@@ -27,7 +27,7 @@
                     <div class="row mt-3">
                         <div class="col-sm-6">
                             <label class="control-label">Middle Name:</label>
-                            <input class="form-control" type="text" id="middleName" />
+                            <input class="form-control" type="text" id="mname" />
                         </div>
                         <div class="col-sm-6">
                             <label class="control-label required">Last Name: <span class="w3l-star">*</span></label>
@@ -101,11 +101,7 @@ function addUserValidation() {
 	    return false;
 	  }
 	  
-    if ($("#middleName ").val() == "") {
-	    alert("Please Provide Your Middle Name");
-	    return true;
-	  }
-
+   
 	if ($("#lname").val() == "") {
 	    alert("Please Provide Your Last Name");
 	    return false;

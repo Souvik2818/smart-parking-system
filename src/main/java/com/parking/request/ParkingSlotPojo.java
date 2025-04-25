@@ -6,7 +6,16 @@ public class ParkingSlotPojo {
 	 private String slotNumber;
 	 private String location;
 	 private String status;
+	 private String type;
+	 private String price;
 	 
+	 
+	public String getPrice() {
+		return price;
+	}
+	public void setPrice(String price) {
+		this.price = price;
+	}
 	public String getSlot_ids() {
 		return slot_ids;
 	}
@@ -30,6 +39,12 @@ public class ParkingSlotPojo {
 	}
 	public void setStatus(String status) {
 		this.status = status;
+	}
+	public String getType() {
+		return type;
+	}
+	public void setType(String type) {
+		this.type = type;
 	}
 	 
 	 

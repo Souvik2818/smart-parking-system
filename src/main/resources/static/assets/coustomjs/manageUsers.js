@@ -33,7 +33,7 @@ function loadUserTable(userJson) {
 						'<td>'+item.firstName+'</td>'+
 						'<td>'+item.mobile+'</td>'+
 						'<td>'+item.email+'</td>'+
-						'<td>'+item.role+'</td>'+			
+						'<td>'+item.dob+'</td>'+			
 						'<td><a href="javascript:" title="Edit" class="text-warning us_edit_btn" data_id="'+item.id+'"><i class="fa fa-edit"></i></a> &nbsp;&nbsp;&nbsp; '+		
 						'<a href="javascript:" title="Delete" class="text-danger us_delete_btn" data_id="'+item.id+'"><i class="fa fa-trash "></i></a>'+
 						'</td>'+
@@ -98,7 +98,7 @@ function updateUser() {
 	var reqData = {
 			role : $("#role").val(),//
 			firstName : $("#fname").val(),
-			middleName:$("#mname").val(),
+			middleName:$("#middleName").val(),
 			lastName : $("#lname").val(),
 			userName : $("#Uname").val(),
 			enabled: 0,

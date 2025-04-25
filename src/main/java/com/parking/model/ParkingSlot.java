@@ -23,16 +23,41 @@ public class ParkingSlot implements Serializable {
   
     @Column(name = "status", nullable = false)
     private String status;
+    
+    @Column(name = "type", nullable = false)
+    private String type;
+    
+    @Column(name = "price", nullable = false)
+    private String price;
 
-    // Default constructor
+    public String getPrice() {
+		return price;
+	}
+
+	public void setPrice(String price) {
+		this.price = price;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public String getSlot_id() {
+		return slot_id;
+	}
+
+	public void setSlot_id(String slot_id) {
+		this.slot_id = slot_id;
+	}
+
+	public void setType(String type) {
+		this.type = type;
+	}
+
+	// Default constructor
     public ParkingSlot() {}
 
-    // Parameterized constructor
-    public ParkingSlot(String slotNumber, String location, String status) {
-        this.slotNumber = slotNumber;
-        this.location = location;
-        this.status = status;
-    }
+ 
 
     // Getters and Setters
     public String getSlotId() {

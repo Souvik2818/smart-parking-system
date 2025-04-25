@@ -18,7 +18,7 @@
 									<th>Name</th>
 									<th>Mobile Number</th>
 									<th>Email</th>
-									<th>Role</th>
+									<th>Date Of Birth</th>
 								</tr>
 							</thead>
 							<tbody></tbody>

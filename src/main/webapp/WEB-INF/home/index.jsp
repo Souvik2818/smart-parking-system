@@ -11,6 +11,7 @@
             background-image: url("/assets/img/download3.jpg");
             background-size: cover;
             background-repeat: no-repeat;
+            background-attachment: fixed; /* fixed background */
             background-position: center;
             height: 100vh;
             color: white;
@@ -52,15 +53,16 @@
         .main-content h2 {
             font-size: 42px;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            color: #00ffff;
+            text-shadow: 3px 3px 8px #000;
         }
 
         .main-content p {
             font-size: 22px;
-            color: #f2f2f2;
+            color: #ffff33;
             max-width: 700px;
             margin: 0 auto;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 6px #000000;
         }
 
         footer {
@@ -83,7 +85,6 @@
         <a href="/services">Services</a>
         <a href="/contact">Contact Us</a>
         <a href="/">Login</a>
-        <a href="/logout">Logout</a>
     </nav>
 </header>
 

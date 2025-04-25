@@ -12,7 +12,22 @@ $(document).ready(function() {
 		});
 	});
 
+	$("#manageSlotData").click(function () {
+	    $(".modalSpace1").load("/manageSlot", function () {
+	        getSlotData(); 
+	    });
+	});
 	
+	$("#navViewSlots").click(function () {
+	    $(".page-inner").load("/viewSlots", function () {
+	        $.getScript("/assets/coustomjs/viewSlot.js", function () {
+	            getSlotData(); // Now safe to call
+	        });
+	    });
+	});
+
+	
+
 
 	$("#manageroom").click(function() {
 		$(".modalSpace1").load("/admin/managerooms", function() {

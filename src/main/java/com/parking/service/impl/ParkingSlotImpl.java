@@ -76,6 +76,8 @@ public ParkingSlot updateParkingSlot(ParkingSlotPojo ParkingPojo) {
 			parkingInstance.setSlotNumber(ParkingPojo.getSlotNumber());
 			parkingInstance.setLocation(ParkingPojo.getLocation());
 			parkingInstance.setStatus(ParkingPojo.getStatus());
+			parkingInstance.setType(ParkingPojo.getType());
+			parkingInstance.setPrice(ParkingPojo.getPrice());
 			parkingInstance	= parkingRepo.save(parkingInstance);
 			return parkingInstance;
 		} else {

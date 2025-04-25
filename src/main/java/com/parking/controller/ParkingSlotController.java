@@ -25,6 +25,26 @@ import com.parking.service.UserService;
 
 public class ParkingSlotController {
 	
+	@RequestMapping("/manageSlot")
+	public String showManageSlotPage() {
+	    return "admin/Manageslot"; 
+	}
+
+	@RequestMapping("/addSlot")
+	public String addSlotModal() {
+		return "admin/modal/addSlot";
+	}
+
+	@RequestMapping("/updateSlot")
+	public String updateSlotModal() {
+		return "admin/modal/updateSlot";
+	}
+	
+	@RequestMapping("/viewSlots")
+	public String showViewSlotsPage() {
+	    return "user/viewSlots"; 
+	}
+	
 	@Autowired
 	private ParkingService parkingService;
 	
