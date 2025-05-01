@@ -33,7 +33,7 @@
 				<li class="nav-item" id="navBooking">
 					<a href="#">
 						<i class="fas fa-boxes"></i>
-						<p>Booking</p>
+						<p>Booking History</p>
 					</a>
 				</li>
 

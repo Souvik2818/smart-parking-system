@@ -58,7 +58,7 @@
                     <!-- Row 4: Price in ₹ -->
                     <div class="row mt-3">
                         <div class="col-sm-12">
-                            <label class="control-label required">Price (in ₹): <span class="w3l-star">*</span></label>
+                            <label class="control-label required">Price<span class="w3l-star">*</span></label>
                             <input class="form-control" type="number" id="price" placeholder="Enter Price in ₹" min="0" />
                         </div>
                     </div>

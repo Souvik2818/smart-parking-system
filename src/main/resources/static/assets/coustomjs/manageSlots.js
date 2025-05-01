@@ -30,6 +30,7 @@ function loadSlotTable(slotJson) {
     $.each(slotJson, function(i, item) {
         tableHTML += '<tr>' +
             '<td>' + sl + '</td>' +
+			'<td>' + item.slotId + '</td>' +
             '<td>' + item.slotNumber + '</td>' +
             '<td>' + item.location + '</td>' +
             '<td>' + item.status + '</td>' +

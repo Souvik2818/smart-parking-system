@@ -15,10 +15,12 @@
 							<thead>
 								<tr>
 									<th>Sl No</th>
+									<th>User id</th>						
 									<th>Name</th>
 									<th>Mobile Number</th>
 									<th>Email</th>
 									<th>Date Of Birth</th>
+									<th>Action</th>
 								</tr>
 							</thead>
 							<tbody></tbody>

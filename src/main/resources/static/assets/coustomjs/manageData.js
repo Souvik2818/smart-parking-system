@@ -19,21 +19,33 @@ $(document).ready(function() {
 	});
 	
 	$("#navViewSlots").click(function () {
-	    $(".page-inner").load("/viewSlots", function () {
+	    $(".modalSpace1").load("/viewSlots", function () {
 	        $.getScript("/assets/coustomjs/viewSlot.js", function () {
 	            getSlotData(); // Now safe to call
 	        });
 	    });
 	});
 
+	$("#managebooking").click(function () {
+		alert("managebooking");
+	    $(".modalSpace1").load("/manageBooking", function () {
+	         getBookingData(); 
+	    });
+	});
+	
+	$("#navBooking").click(function () {
+			alert("booking history");
+		    $(".modalSpace1").load("/bookingHistory", function () {
+		         loadBookingHistory(); 
+		    });
+		});
+	
+	
+
 	
 
 
-	$("#manageroom").click(function() {
-		$(".modalSpace1").load("/admin/managerooms", function() {
-			getRoomData();
-		});
-	});
+	
 
 	$("#manageDashboard").click(function() {
 		$(".modalSpace1").load("/dashboard", function() {

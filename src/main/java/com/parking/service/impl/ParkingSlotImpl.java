@@ -108,11 +108,13 @@ public boolean deleteParkingSlot(ParkingSlotPojo ParkingPojo) {
 		return false ;		}
 }
 
-
-
+public List<ParkingSlot> vacantSlot() {
+    return parkingRepo.findByStatus("Vacant");
+}
+}
 
 
 
 	
 
-}
+

@@ -17,13 +17,53 @@ public class BookingRequestPojo {
     private String checkInTime;
     private String checkOutTime;
     private String status;
-
+    private String vehicleNumber;   
+    private String vehicleType;     
+    private Double paymentAmount;   
+    private String paymentMode;     
+    private String slotNumber;
+    
     // Getters and Setters
+    
+    
+    
     public String getUserId() {
         return userId;
     }
 
-    public void setUserId(String userId) {
+    public String getVehicleNumber() {
+		return vehicleNumber;
+	}
+
+	public void setVehicleNumber(String vehicleNumber) {
+		this.vehicleNumber = vehicleNumber;
+	}
+
+	public String getVehicleType() {
+		return vehicleType;
+	}
+
+	public void setVehicleType(String vehicleType) {
+		this.vehicleType = vehicleType;
+	}
+
+	public Double getPaymentAmount() {
+		return paymentAmount;
+	}
+
+	public void setPaymentAmount(Double paymentAmount) {
+		this.paymentAmount = paymentAmount;
+	}
+
+	public String getPaymentMode() {
+		return paymentMode;
+	}
+
+	public void setPaymentMode(String paymentMode) {
+		this.paymentMode = paymentMode;
+	}
+
+	public void setUserId(String userId) {
         this.userId = userId;
     }
 
@@ -66,5 +106,15 @@ public class BookingRequestPojo {
     public void setStatus(String status) {
         this.status = status;
     }
+
+	public String getSlotNumber() {
+		return slotNumber;
+	}
+
+	public void setSlotNumber(String slotNumber) {
+		this.slotNumber = slotNumber;
+	}
+    
+    
 
 }

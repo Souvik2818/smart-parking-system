@@ -22,6 +22,7 @@
 							<thead style="background-color: #343a40; color: #ffffff;">
 								<tr>
 									<th scope="col">Sl. No</th>
+									<th scope="col">Slot id</th>
 									<th scope="col">Slot Number</th>
 									<th scope="col">Location</th>
 									<th scope="col">Status</th>

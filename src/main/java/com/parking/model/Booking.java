@@ -40,8 +40,64 @@ public class Booking implements Serializable {
     @Column(name = "STATUS", length = 20, nullable = false)
     @NotNull
     private String status;  // Booked, Cancelled, Completed (Stored as a String)
+    
+    @Column(name = "VEHICLE_NUMBER", length = 50)
+    private String vehicleNumber;
+    
+    @Column(name = "VEHICLE_TYPE", length = 50)
+    private String vehicleType;
+    
+    @Column(name = "PAYMENT_AMOUNT")
+    private Double paymentAmount;
+    
+    @Column(name = "PAYMENT_MODE", length = 20)
+    private String paymentMode;  
+    
+    @Column(name = "SLOT_NUMBER", length = 50)
+    private String slotNumber;
 
-    // Getters and Setters
+
+    public String getSlotNumber() {
+		return slotNumber;
+	}
+
+	public void setSlotNumber(String slotNumber) {
+		this.slotNumber = slotNumber;
+	}
+
+	public String getVehicleNumber() {
+		return vehicleNumber;
+	}
+
+	public void setVehicleNumber(String vehicleNumber) {
+		this.vehicleNumber = vehicleNumber;
+	}
+
+	public String getVehicleType() {
+		return vehicleType;
+	}
+
+	public void setVehicleType(String vehicleType) {
+		this.vehicleType = vehicleType;
+	}
+
+	public Double getPaymentAmount() {
+		return paymentAmount;
+	}
+
+	public void setPaymentAmount(Double paymentAmount) {
+		this.paymentAmount = paymentAmount;
+	}
+
+	public String getPaymentMode() {
+		return paymentMode;
+	}
+
+	public void setPaymentMode(String paymentMode) {
+		this.paymentMode = paymentMode;
+	}
+
+	// Getters and Setters
     public String getBookingId() {
         return bookingId;
     }

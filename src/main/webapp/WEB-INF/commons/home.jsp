@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/atlantis.css">
 <link rel="stylesheet" href="../assets/css/custom.css">
-<script src="../assets/js/core/jquery-3.5.1.min.js"></script>
+
 <link rel="stylesheet"
 	href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css">
 </head>
@@ -79,10 +79,16 @@
 	</div>
 </body>
 
-<script src="../assets/coustomjs/manageData.js"></script>
+<!-- jQuery (must come before Bootstrap JS) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-<script src="../assets/js/core/popper.min.js"></script>
-<script src="../assets/js/core/bootstrap.min.js"></script>
+<!-- Bootstrap JS Bundle (includes Popper.js) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+
 
 <!-- jQuery UI -->
 <script
@@ -101,7 +107,8 @@
 	src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
 <script
 	src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap.min.js"></script>
-
+	<script src="../assets/coustomjs/manageData.js"></script>
+	<script src="../assets/coustomjs/manageBooking.js"></script>
    <script>
         function logoutAndRedirect() {
 

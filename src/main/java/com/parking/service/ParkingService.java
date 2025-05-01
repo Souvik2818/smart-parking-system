@@ -14,4 +14,5 @@ public interface ParkingService {
 	ParkingSlot getParkingSlotById(ParkingSlotPojo ParkingPojo);
 	ParkingSlot updateParkingSlot(ParkingSlotPojo ParkingPojo);
 	boolean deleteParkingSlot(ParkingSlotPojo ParkingPojo);
+	List<ParkingSlot> vacantSlot();
 }

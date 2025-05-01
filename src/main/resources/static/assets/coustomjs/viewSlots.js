@@ -47,12 +47,10 @@ function loadSlotTable(slotJson) {
 }
 
 function bookSlot(slotId) {
-    // You can show a modal or redirect to booking
     alert("Book slot ID: " + slotId);
 
-    // Example: Load a booking modal dynamically
-    $(".modalSpace").load("/bookSlotForm?id=" + slotId, function () {
-        $("#bookSlotModal").modal();
+    $(".modalSpace").load("/bookNow?id=" + slotId, function () {
+        $('#bookNowModal').modal('show');
     });
 }
 

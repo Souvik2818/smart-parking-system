@@ -21,6 +21,33 @@ import com.parking.service.BookingService;
 @Controller
 public class BookingController {
 
+	@RequestMapping("/bookNow")
+	public String showBookNowPage() {
+	    return "user/bookNow"; 
+	}
+	
+	 @RequestMapping("/manageBooking")
+	    public String manageBookingModal() {
+	        return "admin/modal/Managebooking";  // Return the JSP page for managing bookings
+	    }
+	 @RequestMapping("/updateBooking")
+	    public String updateBookingModal() {
+	        return "admin/modal/updateBooking";  // Return the JSP page for managing bookings
+	    }
+	 
+	 @RequestMapping("/addBooking")
+	    public String addBookingModal() {
+	        return "admin/modal/addBooking";  // Return the JSP page for managing bookings
+	    }
+	 
+	 
+	 @RequestMapping("/bookingHistory")
+	    public String addBookingHistoryModal() {
+	        return "user/bookingHistory";  // Return the JSP page for managing bookings
+	    }
+
+
+
 	 @Autowired
 	    private BookingService bookingService;
 

@@ -30,6 +30,7 @@ function loadUserTable(userJson) {
 	$.each(userJson, function(i, item){
 		tableHTML += '<tr>'+
 						'<td>'+sl+'</td>'+
+						'<td>'+item.id+'</td>'+
 						'<td>'+item.firstName+'</td>'+
 						'<td>'+item.mobile+'</td>'+
 						'<td>'+item.email+'</td>'+
@@ -98,7 +99,7 @@ function updateUser() {
 	var reqData = {
 			role : $("#role").val(),//
 			firstName : $("#fname").val(),
-			middleName:$("#middleName").val(),
+			middleName:$("#mname").val(),
 			lastName : $("#lname").val(),
 			userName : $("#Uname").val(),
 			enabled: 0,

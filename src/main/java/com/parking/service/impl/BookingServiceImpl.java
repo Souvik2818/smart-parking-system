@@ -49,6 +49,7 @@ public  class BookingServiceImpl implements BookingService {
 	           // Set User and Slot in bookingData
 	           bookingData.setUser(user);
 	           bookingData.setParkingSlot(slot1);
+	           bookingData.setSlotNumber(slot1.getSlotNumber());
 	           return bookingRepository.save(bookingData);
 	        }catch  (Exception e) {
 	        	e.printStackTrace();
@@ -105,6 +106,11 @@ public Booking updateBooking(BookingRequestPojo Bookingpojo) {
 			bookingInstance.setCheckInTime(Bookingpojo.getCheckInTime());
 			bookingInstance.setCheckOutTime(Bookingpojo.getCheckOutTime());
 			bookingInstance.setStatus(Bookingpojo.getStatus());
+			bookingInstance.setVehicleNumber(Bookingpojo.getVehicleNumber());
+			bookingInstance.setVehicleType(Bookingpojo.getVehicleType());
+			bookingInstance.setPaymentAmount(Bookingpojo.getPaymentAmount());
+			bookingInstance.setPaymentMode(Bookingpojo.getPaymentMode());
+			bookingInstance.setSlotNumber(Bookingpojo.getSlotNumber());
 			
 			
 			bookingInstance = bookingRepository.save(bookingInstance);
