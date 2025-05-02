@@ -34,7 +34,8 @@ function loadSlotTable(slotJson) {
             '<td>' + item.slotNumber + '</td>' +
             '<td>' + item.location + '</td>' +
             '<td>' + item.status + '</td>' +
-			'<td>' + item.type + '</td>' +
+			'<td>' + item.vehicleType + '</td>' +
+			'<td>' + item.vehicleCategory + '</td>' +
 			'<td>' + item.price + '</td>' +
             '<td><a href="javascript:" title="Edit" class="text-warning slot_edit_btn" data_id="' + item.slotId + '"><i class="fa fa-edit"></i></a> &nbsp;&nbsp;&nbsp;' +
             '<a href="javascript:" title="Delete" class="text-danger slot_delete_btn" data_id="' + item.slotId + '"><i class="fa fa-trash"></i></a>' +
@@ -95,7 +96,8 @@ function updateSlot() {
         slotNumber: $("#editSlotNumber").val(),
 		location: $("#editLocation").val(),
 		status: $("#editStatus").val(),
-		type: $("#editType").val(),
+		vehicleCategory: $("#editCategory").val(),
+		vehicleType: $("#editType").val(),
 		price: $("#editPrice").val()
         
     };
@@ -127,7 +129,8 @@ function getSlotDetails(slotId) {
             $('#slotNumber').val(response.slotNumber);
 			$('#location').val(response.location);
 			$('#status').val(response.status);
-			$('#type').val(response.type);
+			$('#vehicleCategory').val(response.vehicleCategory);
+			$('#vehicleType').val(response.vehicleType);
 			$('#price').val(response.price);
 
         },
@@ -138,19 +141,20 @@ function getSlotDetails(slotId) {
 }
 
 function saveSlot() {
-    var reqData = {
-        slotNumber: $("#slotNumber").val(),
-        location: $("#location").val(), 
-        status: $("#status").val(),
-		type: $("#type").val(),
-		price: $("#price").val()         
-   
-    };
+	var reqData = {
+	    slotNumber: $("#slotNumber").val(),
+	    location: $("#location").val(), 
+	    status: $("#status").val(),
+	    vehicleCategory: $("#editCategory").val(),   // <-- FIXED
+	    vehicleType: $("#editType").val(),           // <-- FIXED
+	    price: $("#price").val()         
+	};
+
 
 	console.log("Payload being sent to backend:", JSON.stringify(reqData));
 
    
-    if (!reqData.slotNumber || !reqData.location || !reqData.status || !reqData.type || !reqData.price) {
+    if (!reqData.slotNumber || !reqData.location || !reqData.status || !reqData.vehicleCategory || !reqData.vehicleType || !reqData.price) {
         alert("Please fill all required fields.");
         return;
     }

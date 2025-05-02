@@ -42,19 +42,29 @@
                         </div>
                     </div>
 
-                    <!-- Row 3: Type -->
-                    <div class="row mt-3">
-                        <div class="col-sm-12">
-                            <label class="control-label required">Type: <span class="w3l-star">*</span></label>
-                            <select class="form-control" id="type">
-                                <option value="">Select Type</option>
-                                <option value="EV">EV</option>
-                                <option value="Two Wheeler">Two Wheeler</option>
-                                <option value="Four Wheeler">Four Wheeler</option>
-                            </select>
-                        </div>
-                    </div>
+					<!-- Row 3: Type -->
+									                  <div class="row mt-3">
+									                      <div class="col-sm-12">
+									                          <label class="control-label required">Vehicle Category <span class="w3l-star">*</span></label>
+									                          <select class="form-control" id="editCategory">
+									                              <option value="">Select Category</option>
+									                              <option value="EV">EV</option>
+									                              <option value="NON-EV">NON-EV</option>
+									                          </select>
+									                      </div>
+									                  </div>
 
+					                <!-- Row 3: Type -->
+					                <div class="row mt-3">
+					                    <div class="col-sm-12">
+					                        <label class="control-label required">Vehicle Type: <span class="w3l-star">*</span></label>
+					                        <select class="form-control" id="editType">
+					                            <option value="">Select Type</option>
+					                            <option value="Two Wheeler">Two Wheeler</option>
+					                            <option value="Four Wheeler">Four Wheeler</option>
+					                        </select>
+					                    </div>
+					                </div>
                     <!-- Row 4: Price in ₹ -->
                     <div class="row mt-3">
                         <div class="col-sm-12">

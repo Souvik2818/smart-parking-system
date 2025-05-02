@@ -1,21 +1,5 @@
 var table, selectedBooking;
 
-$("#add_booking").unbind("click").click(function() {
-	alert("add booking");
-	    addBooking();
-	});
-	  
-	function addBooking() {
-	    $(".modalSpace1").load("/addBooking", function () {
-	        $("#addBookingModal").modal("show");
-
-	        // Important: prevent default form submission
-	        $("#Submit1").off("click").on("click", function (e) {
-	            e.preventDefault();
-	            saveBooking();
-	        });
-	    });
-	}
 
 
 function getBookingData() {
@@ -40,29 +24,42 @@ function loadBookingTable(bookingJson) {
         tableHTML += '<tr>' +
             '<td>' + sl + '</td>' +
             '<td>' + item.vehicleNumber + '</td>' +
+			'<td>' + item.vehicleCategory + '</td>' +
             '<td>' + item.vehicleType + '</td>' +
             '<td>' + item.checkInTime + '</td>' +
             '<td>' + item.checkOutTime + '</td>' +
+			'<td>' + item.bookingType + '</td>' +
             '<td>' + item.status + '</td>' +
-            '<td><a href="javascript:" title="Edit" class="text-warning booking_edit_btn" id="editbooking1" data_id="' + item.bookingId + '"><i class="fa fa-edit"></i></a> &nbsp;&nbsp;&nbsp;' +
-            '<a href="javascript:" title="Delete" class="text-danger booking_delete_btn" data_id="' + item.bookingId + '"><i class="fa fa-trash"></i></a>' +
-            '</td>' +
-            '</tr>';
+            '<td>' +
+                '<a href="javascript:" title="Edit" class="text-warning booking_edit_btn" data_id="' + item.bookingId + '"><i class="fa fa-edit"></i></a> &nbsp;&nbsp;&nbsp;' +
+                '<a href="javascript:" title="Delete" class="text-danger booking_delete_btn" data_id="' + item.bookingId + '"><i class="fa fa-trash"></i></a>' +
+            '</td>';
+
+        // Check if the parking slot status is 'Vacant'
+        if (item.parkingSlot && item.parkingSlot.status === "Vacant") {
+            tableHTML += '<td>' +
+                '<button class="btn btn-sm btn-primary book_now_btn"  data-booking-id="' + item.bookingId + '">Book Now</button>' +
+                '</td>';
+        } else {
+            tableHTML += '<td>-</td>'; // Show a dash or empty cell if not vacant
+        }
+
+        tableHTML += '</tr>';
         sl++;
     });
 
-    if (table)
-        table.destroy();
+    if (table) table.destroy();
 
     $("#bookingList tbody").html(tableHTML);
     table = $('#bookingList').DataTable();
+}
+
 	
 	$("#editbooking1").unbind("click").click(function() {
 	    openUpdateBookingModal(this);
 	});
 	
-	
-}
+
 
 function openUpdateBookingModal(obj) {
 	alert("edit..........");
@@ -99,6 +96,7 @@ function updateBooking() {
     var reqData = {
         booking_id: selectedBooking.bookingId,
         vehicleNo: $("#editVehicleNo").val(),
+		vehicleCategory: $("#vehicleCategory").val(),
         vehicleType: $("#editVehicleType").val(),
         checkInTime: $("#editCheckInTime").val(),
         checkOutTime: $("#editCheckOutTime").val(),
@@ -129,8 +127,10 @@ function getBookingDetails(bookingId) {
         contentType: 'application/json',
         success: function(response) {
             selectedBooking = response;
-            $('#vehicleNumber').val(response.vehicleNumber);
+            $('#editVehicleNumber').val(response.vehicleNumber);
+			$('#vehicleCategory').val(response.vehicleCategory);
             $('#vehicleType').val(response.vehicleType);
+			$('#bookingType').val(response.bookingType);
             $('#checkInTime').val(response.checkInTime);
             $('#checkOutTime').val(response.checkOutTime);
             $('#status').val(response.status);
@@ -147,9 +147,11 @@ function saveBooking() {
 		userId: $("#userId").val(),
 		slotId: $("#slotId").val(),
         vehicleNumber: $("#vehicleNumber").val(),
+		vehicleCategory: $("#vehicleCategory").val(),
         vehicleType: $("#vehicleType").val(),
         checkInTime: $("#checkInTime").val(),
         checkOutTime: $("#checkOutTime").val(),
+		bookingType: $("#bookingType").val(),
         status: $("#status").val(),
 		paymentAmount: $("#paymentAmount").val(),
 		paymentMode: $("#paymentMode").val(),
@@ -187,6 +189,19 @@ $(document).ready(function() {
         deleteBooking(this);
     });
 });
+
+$(document).on("click", ".book_now_btn", function() {
+    alert("add booking");
+	$(".modalSpace1").load("/addBooking",function (){
+		$("#addBookingModal").modal("show");
+	});
+    
+
+    // Important: prevent duplicate binding on every clic
+    
+});
+
+
 
 
    

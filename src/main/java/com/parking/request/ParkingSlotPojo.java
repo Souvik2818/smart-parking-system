@@ -6,10 +6,25 @@ public class ParkingSlotPojo {
 	 private String slotNumber;
 	 private String location;
 	 private String status;
-	 private String type;
+	 private String vehicleCategory;
+	 private String vehicleType;
 	 private String price;
 	 
 	 
+	 
+	 
+	public String getVehicleCategory() {
+		return vehicleCategory;
+	}
+	public void setVehicleCategory(String vehicleCategory) {
+		this.vehicleCategory = vehicleCategory;
+	}
+	public String getVehicleType() {
+		return vehicleType;
+	}
+	public void setVehicleType(String vehicleType) {
+		this.vehicleType = vehicleType;
+	}
 	public String getPrice() {
 		return price;
 	}
@@ -40,12 +55,7 @@ public class ParkingSlotPojo {
 	public void setStatus(String status) {
 		this.status = status;
 	}
-	public String getType() {
-		return type;
-	}
-	public void setType(String type) {
-		this.type = type;
-	}
+	
 	 
 	 
 

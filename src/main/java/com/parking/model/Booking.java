@@ -55,9 +55,24 @@ public class Booking implements Serializable {
     
     @Column(name = "SLOT_NUMBER", length = 50)
     private String slotNumber;
+    
+    @Column(name = "BOOKING_TYPE", length = 50)
+    private String bookingType;
+
+    
+    @Column(name = "VEHICLE_CATEGORY", length = 50)
+    private String vehicleCategory;
 
 
-    public String getSlotNumber() {
+    public String getBookingType() {
+		return bookingType;
+	}
+
+	public void setBookingType(String bookingType) {
+		this.bookingType = bookingType;
+	}
+
+	public String getSlotNumber() {
 		return slotNumber;
 	}
 
@@ -153,4 +168,14 @@ public class Booking implements Serializable {
     public void setStatus(String status) {
         this.status = status;
     }
+
+	public String getVehicleCategory() {
+		return vehicleCategory;
+	}
+
+	public void setVehicleCategory(String vehicleCategory) {
+		this.vehicleCategory = vehicleCategory;
+	}
+    
+    
 }

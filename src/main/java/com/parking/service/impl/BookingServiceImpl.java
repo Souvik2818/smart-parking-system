@@ -107,7 +107,9 @@ public Booking updateBooking(BookingRequestPojo Bookingpojo) {
 			bookingInstance.setCheckOutTime(Bookingpojo.getCheckOutTime());
 			bookingInstance.setStatus(Bookingpojo.getStatus());
 			bookingInstance.setVehicleNumber(Bookingpojo.getVehicleNumber());
+			bookingInstance.setVehicleCategory(Bookingpojo.getVehicleCategory());
 			bookingInstance.setVehicleType(Bookingpojo.getVehicleType());
+			bookingInstance.setBookingType(Bookingpojo.getBookingType());
 			bookingInstance.setPaymentAmount(Bookingpojo.getPaymentAmount());
 			bookingInstance.setPaymentMode(Bookingpojo.getPaymentMode());
 			bookingInstance.setSlotNumber(Bookingpojo.getSlotNumber());

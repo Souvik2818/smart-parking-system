@@ -36,9 +36,7 @@
           <div class="d-flex justify-content-between align-items-center flex-wrap">
             <h4 class="card-title mb-0 font-weight-bold text-white">Manage Bookings</h4>
             <div class="mt-2 mt-md-0">
-              <button class="btn btn-success btn-sm px-4 py-2 rounded-pill font-weight-semibold shadow-sm" id="add_booking">
-                <i class="fa fa-plus mr-1"></i> Add Booking
-              </button>
+              
             </div>
           </div>
         </div>
@@ -51,11 +49,15 @@
                 <tr>
                   <th scope="col">Sl. No</th>
                   <th scope="col">Vehicle Number</th>
+				  <th scope="col">Vehicle Category</th>
                   <th scope="col">Vehicle Type</th>
                   <th scope="col">Check-in Time</th>
                   <th scope="col">Check-out Time</th>
+				  <th scope="col">Booking Type</th>  
                   <th scope="col">Status</th>
                   <th scope="col">Action</th>
+				  
+				  
                 </tr>
               </thead>
               <tbody id="bookingTableBody">

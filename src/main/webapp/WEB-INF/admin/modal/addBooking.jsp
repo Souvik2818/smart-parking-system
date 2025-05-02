@@ -77,8 +77,8 @@
                     <select class="form-control" id="status" name="status" required>
                         <option value="">-- Select Status --</option>
                         <option value="Booked">Booked</option>
-                        <option value="Checked-In">Checked-In</option>
-                        <option value="Checked-Out">Checked-Out</option>
+                        <option value="Vacant">Vacant</option>
+                        <option value="UnderMaintainance">Under Maintainance</option>
                         <option value="Cancelled">Cancelled</option>
                     </select>
                 </div>
@@ -87,6 +87,15 @@
                     <label for="vehicleNumber">Vehicle Number</label>
                     <input type="text" class="form-control" id="vehicleNumber" name="vehicleNumber" required>
                 </div>
+				
+				<div class="form-group">
+				                   <label for="vehicleCategory">Vehicle Category</label>
+				                   <select class="form-control" id="vehicleCategory" name="vehicleCategory" required>
+				                       <option value="">-- Select Type --</option>
+				                       <option value="EV">EV</option>
+				                       <option value="NonEv">NON-EV</option>
+				                   </select>
+				               </div>
 
                 <div class="form-group">
                     <label for="vehicleType">Vehicle Type</label>
@@ -94,7 +103,6 @@
                         <option value="">-- Select Type --</option>
                         <option value="2-Wheeler">Two Wheeler</option>
                         <option value="4-Wheeler">Four Wheeler</option>
-                        <option value="Ev">EV</option>
                     </select>
                 </div>
 
@@ -122,6 +130,7 @@
         </form>
     </div>
 </div>
+<div class="modalSpace1"></div>
 
 </body>
 </html>

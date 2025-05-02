@@ -24,8 +24,11 @@ public class ParkingSlot implements Serializable {
     @Column(name = "status", nullable = false)
     private String status;
     
-    @Column(name = "type", nullable = false)
-    private String type;
+    @Column(name = "vehicle_category", nullable = false)
+    private String vehicleCategory;
+    
+    @Column(name = "vehicle_type", nullable = false)
+    private String vehicleType;
     
     @Column(name = "price", nullable = false)
     private String price;
@@ -38,9 +41,7 @@ public class ParkingSlot implements Serializable {
 		this.price = price;
 	}
 
-	public String getType() {
-		return type;
-	}
+	
 
 	public String getSlot_id() {
 		return slot_id;
@@ -50,9 +51,7 @@ public class ParkingSlot implements Serializable {
 		this.slot_id = slot_id;
 	}
 
-	public void setType(String type) {
-		this.type = type;
-	}
+	
 
 	// Default constructor
     public ParkingSlot() {}
@@ -60,11 +59,29 @@ public class ParkingSlot implements Serializable {
  
 
     // Getters and Setters
+    
+    
     public String getSlotId() {
         return slot_id;
     }
 
-    public void setSlotId(String slotId) {
+    public String getVehicleCategory() {
+		return vehicleCategory;
+	}
+
+	public void setVehicleCategory(String vehicleCategory) {
+		this.vehicleCategory = vehicleCategory;
+	}
+
+	public String getVehicleType() {
+		return vehicleType;
+	}
+
+	public void setVehicleType(String vehicleType) {
+		this.vehicleType = vehicleType;
+	}
+
+	public void setSlotId(String slotId) {
         this.slot_id = slotId;
     }
 

@@ -17,8 +17,10 @@ public class BookingRequestPojo {
     private String checkInTime;
     private String checkOutTime;
     private String status;
-    private String vehicleNumber;   
-    private String vehicleType;     
+    private String vehicleNumber;
+    private String vehicleCategory;
+    private String vehicleType;
+    private String bookingType;
     private Double paymentAmount;   
     private String paymentMode;     
     private String slotNumber;
@@ -114,6 +116,24 @@ public class BookingRequestPojo {
 	public void setSlotNumber(String slotNumber) {
 		this.slotNumber = slotNumber;
 	}
+
+	public String getBookingType() {
+		return bookingType;
+	}
+
+	public void setBookingType(String bookingType) {
+		this.bookingType = bookingType;
+	}
+
+	public String getVehicleCategory() {
+		return vehicleCategory;
+	}
+
+	public void setVehicleCategory(String vehicleCategory) {
+		this.vehicleCategory = vehicleCategory;
+	}
+	
+	
     
     
 
