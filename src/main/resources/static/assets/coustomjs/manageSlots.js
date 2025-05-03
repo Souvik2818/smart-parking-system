@@ -1,13 +1,15 @@
 var table, selectedSlot;
 
-function addSlot() {
+$("#add_slot").click(function() {
     $(".modalSpace").load("/addSlot", function() {
         $("#addSlot").modal();
         $("#btnSaveSlot").click(function() {
-            saveSlot();
+            if (slotValidation()) {
+                saveSlot();
+            }
         });
     });
-}
+});
 
 function getSlotData() {
     $.ajax({
@@ -21,7 +23,6 @@ function getSlotData() {
 
 function generateSlotTable(slotJson) {
     loadSlotTable(slotJson);
-    console.log(slotJson);
 }
 
 function loadSlotTable(slotJson) {
@@ -30,13 +31,13 @@ function loadSlotTable(slotJson) {
     $.each(slotJson, function(i, item) {
         tableHTML += '<tr>' +
             '<td>' + sl + '</td>' +
-			'<td>' + item.slotId + '</td>' +
+            '<td>' + item.slotId + '</td>' +
             '<td>' + item.slotNumber + '</td>' +
             '<td>' + item.location + '</td>' +
             '<td>' + item.status + '</td>' +
-			'<td>' + item.vehicleType + '</td>' +
-			'<td>' + item.vehicleCategory + '</td>' +
-			'<td>' + item.price + '</td>' +
+            '<td>' + item.vehicleCategory + '</td>' +
+            '<td>' + item.vehicleType + '</td>' +
+            '<td>' + item.price + '</td>' +
             '<td><a href="javascript:" title="Edit" class="text-warning slot_edit_btn" data_id="' + item.slotId + '"><i class="fa fa-edit"></i></a> &nbsp;&nbsp;&nbsp;' +
             '<a href="javascript:" title="Delete" class="text-danger slot_delete_btn" data_id="' + item.slotId + '"><i class="fa fa-trash"></i></a>' +
             '</td>' +
@@ -64,8 +65,9 @@ function openUpdateSlotModal(obj) {
         getSlotDetails($(obj).attr('data_id'));
         $("#updateSlot").modal();
         $("#btnUpdateSlot").click(function() {
-            alert("you clicked update...");
-            updateSlot();
+            if (slotValidation()) {
+                updateSlot();
+            }
         });
     });
 }
@@ -92,16 +94,14 @@ function deleteSlot(obj) {
 
 function updateSlot() {
     var reqData = {
-		slot_ids: selectedSlot.slotId, 
         slotNumber: $("#editSlotNumber").val(),
-		location: $("#editLocation").val(),
-		status: $("#editStatus").val(),
-		vehicleCategory: $("#editCategory").val(),
-		vehicleType: $("#editType").val(),
-		price: $("#editPrice").val()
-        
+        location: $("#editLocation").val(),
+        status: $("#editStatus").val(),
+        vehicleCategory: $("#editCategory").val(),
+        vehicleType: $("#editType").val(),
+        price: $("#editPrice").val()
     };
-        console.log(reqData);
+
     $.ajax({
         type: "PUT",
         url: "/updateParking_Ajax?id=" + selectedSlot.slotId,
@@ -126,13 +126,12 @@ function getSlotDetails(slotId) {
         contentType: 'application/json',
         success: function(response) {
             selectedSlot = response;
-            $('#slotNumber').val(response.slotNumber);
-			$('#location').val(response.location);
-			$('#status').val(response.status);
-			$('#vehicleCategory').val(response.vehicleCategory);
-			$('#vehicleType').val(response.vehicleType);
-			$('#price').val(response.price);
-
+            $('#editSlotNumber').val(response.slotNumber);
+            $('#editLocation').val(response.location);
+            $('#editStatus').val(response.status);
+            $('#editCategory').val(response.vehicleCategory);
+            $('#editType').val(response.vehicleType);
+            $('#editPrice').val(response.price);
         },
         error: function(xhr, status, error) {
             alert("No Slot Available with this ID");
@@ -141,25 +140,19 @@ function getSlotDetails(slotId) {
 }
 
 function saveSlot() {
-	var reqData = {
-	    slotNumber: $("#slotNumber").val(),
-	    location: $("#location").val(), 
-	    status: $("#status").val(),
-	    vehicleCategory: $("#editCategory").val(),   // <-- FIXED
-	    vehicleType: $("#editType").val(),           // <-- FIXED
-	    price: $("#price").val()         
-	};
+    var reqData = {
+        slotNumber: $("#slotNumber").val(),
+        location: $("#location").val(),
+        status: $("#status").val(),
+        vehicleCategory: $("#editCategory").val(),
+        vehicleType: $("#editType").val(),
+        price: $("#price").val()
+    };
 
-
-	console.log("Payload being sent to backend:", JSON.stringify(reqData));
-
-   
     if (!reqData.slotNumber || !reqData.location || !reqData.status || !reqData.vehicleCategory || !reqData.vehicleType || !reqData.price) {
         alert("Please fill all required fields.");
         return;
     }
-
-    console.log("Sending data to backend:", reqData); // Debug log
 
     $.ajax({
         type: "POST",
@@ -177,6 +170,39 @@ function saveSlot() {
     });
 }
 
+function slotValidation() {
+    if ($("#slotNumber").val() == "") {
+        alert("Please Provide Slot Number");
+        return false;
+    }
+
+    if ($("#location").val() == "") {
+        alert("Please Provide Location");
+        return false;
+    }
+
+    if ($("#status").val() == "") {
+        alert("Please Select Status");
+        return false;
+    }
+
+    if ($("#editCategory").val() == "") {
+        alert("Please Select Vehicle Category");
+        return false;
+    }
+
+    if ($("#editType").val() == "") {
+        alert("Please Select Vehicle Type");
+        return false;
+    }
+
+    if ($("#price").val() == "") {
+        alert("Please Provide Price");
+        return false;
+    }
+
+    return true;
+}
 
 $(document).ready(function() {
     getSlotData();

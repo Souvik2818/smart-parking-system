@@ -1,20 +1,18 @@
-var table, selectedBooking;
-
-
+var selectedBooking;
+var table;
 
 function getBookingData() {
     $.ajax({
         url: "/getAllBookings",
         success: function(response) {
-            console.log(JSON.stringify(response));
             generateBookingTable(response);
+			console.log(response);
         }
     });
 }
 
 function generateBookingTable(bookingJson) {
     loadBookingTable(bookingJson);
-    console.log(bookingJson);
 }
 
 function loadBookingTable(bookingJson) {
@@ -24,56 +22,75 @@ function loadBookingTable(bookingJson) {
         tableHTML += '<tr>' +
             '<td>' + sl + '</td>' +
             '<td>' + item.vehicleNumber + '</td>' +
-			'<td>' + item.vehicleCategory + '</td>' +
+            '<td>' + item.slotNumber + '</td>' +
+            '<td>' + item.vehicleCategory + '</td>' +
             '<td>' + item.vehicleType + '</td>' +
             '<td>' + item.checkInTime + '</td>' +
             '<td>' + item.checkOutTime + '</td>' +
-			'<td>' + item.bookingType + '</td>' +
+            '<td>' + item.bookingType + '</td>' +
             '<td>' + item.status + '</td>' +
             '<td>' +
                 '<a href="javascript:" title="Edit" class="text-warning booking_edit_btn" data_id="' + item.bookingId + '"><i class="fa fa-edit"></i></a> &nbsp;&nbsp;&nbsp;' +
                 '<a href="javascript:" title="Delete" class="text-danger booking_delete_btn" data_id="' + item.bookingId + '"><i class="fa fa-trash"></i></a>' +
             '</td>';
 
-        // Check if the parking slot status is 'Vacant'
-        if (item.parkingSlot && item.parkingSlot.status === "Vacant") {
-            tableHTML += '<td>' +
-                '<button class="btn btn-sm btn-primary book_now_btn"  data-booking-id="' + item.bookingId + '">Book Now</button>' +
-                '</td>';
-        } else {
-            tableHTML += '<td>-</td>'; // Show a dash or empty cell if not vacant
-        }
+        // ✅ Conditionally show the Book Now button
+		if (item.parkingSlot && item.parkingSlot.status === "Vacant") {
+		    tableHTML += '<td>' +
+		        '<button class="btn btn-primary btn-sm book_now_btn" data_id="' + item.bookingId + '">Book</button>' +
+		    '</td>';
+		} else {
+		    tableHTML += '<td>-</td>';
+		}
 
         tableHTML += '</tr>';
         sl++;
     });
 
-    if (table) table.destroy();
-
+    if (table) table.destroy(); // Reset DataTable if already initialized
     $("#bookingList tbody").html(tableHTML);
-    table = $('#bookingList').DataTable();
+
+    table = $('#bookingList').DataTable({
+        destroy: true,
+        retrieve: true,
+        paging: true,
+        searching: true
+    });
+
+    $(".booking_edit_btn").unbind("click").click(function() {
+        openUpdateBookingModal(this);
+    });
+
+    $(".booking_delete_btn").unbind("click").click(function() {
+        deleteBooking(this);
+    });
 }
-
-	
-	$("#editbooking1").unbind("click").click(function() {
-	    openUpdateBookingModal(this);
-	});
-	
-
+function openBookingModal() {
+    $(".modalSpace1").load("/addBooking", function() {
+        $("#addBookingModal").modal("show");
+        $("#submit_add_Btn").click(function() {
+            saveBooking();
+        });
+    });
+}
+$(document).on("click", ".book_now_btn", function() {
+	alert("booking.........");
+    openBookingModal();
+});
 
 function openUpdateBookingModal(obj) {
-	alert("edit..........");
     const bookingId = $(obj).attr('data_id');
-
-    $(".modalSpace1").load("/updateBooking", function() {
-        // Ensure modal loads fully before accessing its elements
-      $("#updateBooking").modal("show");
-});
+    $(".modalSpace").load("/updateBooking", function() {
+        getBookingDetails(bookingId);
+        $("#updateBooking").modal("show");
+        $("#submit_upd_Btn").click(function() {
+            updateBooking();
+        });
+    });
 }
 
-
 function deleteBooking(obj) {
-    var bookingId = $(obj).attr("data_id");
+    const bookingId = $(obj).attr("data_id");
     if (!confirm("Are you sure to delete booking with ID: " + bookingId + "?"))
         return false;
 
@@ -82,7 +99,6 @@ function deleteBooking(obj) {
         data: { id: bookingId },
         contentType: 'application/json',
         success: function(response) {
-            $(obj).closest('tr').remove();
             alert("Booking Deleted Successfully.");
             getBookingData();
         },
@@ -94,15 +110,15 @@ function deleteBooking(obj) {
 
 function updateBooking() {
     var reqData = {
-        booking_id: selectedBooking.bookingId,
-        vehicleNo: $("#editVehicleNo").val(),
-		vehicleCategory: $("#vehicleCategory").val(),
+        bookingId: selectedBooking.bookingId,
+        vehicleNumber: $("#editVehicleNumber").val(),
+        vehicleCategory: $("#vehicleCategory").val(),
         vehicleType: $("#editVehicleType").val(),
         checkInTime: $("#editCheckInTime").val(),
         checkOutTime: $("#editCheckOutTime").val(),
         status: $("#editStatus").val()
     };
-    console.log(reqData);
+
     $.ajax({
         type: "PUT",
         url: "/updateBooking_Ajax?id=" + selectedBooking.bookingId,
@@ -110,11 +126,20 @@ function updateBooking() {
         contentType: 'application/json',
         success: function(response) {
             alert("Booking Updated Successfully.");
-			$("#bookingModal").modal("hide"); // ✅ Matches actual modal ID
+            $("#updateBooking").modal("hide");
             getBookingData();
         },
         error: function(xhr, status, error) {
-            alert("Error: " + (xhr.responseJSON?.error || "An error occurred. Please try again."));
+            if (xhr.status === 400) { // Validation errors
+                let errors = xhr.responseJSON;
+                console.log("Validation Errors:", errors); 
+                $(".error-message").text(""); // Clear previous errors
+                $.each(errors, function (key, value) {
+                    $("#" + key + "Error").text(value); // Show errors next to fields
+                });
+            } else {
+                alert(xhr.responseJSON.error || "An error occurred. Please try again.");
+            }
         }
     });
 }
@@ -128,9 +153,8 @@ function getBookingDetails(bookingId) {
         success: function(response) {
             selectedBooking = response;
             $('#editVehicleNumber').val(response.vehicleNumber);
-			$('#vehicleCategory').val(response.vehicleCategory);
+            $('#vehicleCategory').val(response.vehicleCategory);
             $('#vehicleType').val(response.vehicleType);
-			$('#bookingType').val(response.bookingType);
             $('#checkInTime').val(response.checkInTime);
             $('#checkOutTime').val(response.checkOutTime);
             $('#status').val(response.status);
@@ -142,24 +166,18 @@ function getBookingDetails(bookingId) {
 }
 
 function saveBooking() {
-	console.log("savebooking.........");
     var reqData = {
-		userId: $("#userId").val(),
-		slotId: $("#slotId").val(),
         vehicleNumber: $("#vehicleNumber").val(),
-		vehicleCategory: $("#vehicleCategory").val(),
+        vehicleCategory: $("#vehicleCategory").val(),
         vehicleType: $("#vehicleType").val(),
         checkInTime: $("#checkInTime").val(),
         checkOutTime: $("#checkOutTime").val(),
-		bookingType: $("#bookingType").val(),
+        bookingType: $("#bookingType").val(),
         status: $("#status").val(),
-		paymentAmount: $("#paymentAmount").val(),
-		paymentMode: $("#paymentMode").val(),
-		bookingTime: $("#bookingTime").val()
+        paymentAmount: $("#paymentAmount").val(),
+        paymentMode: $("#paymentMode").val(),
+        bookingTime: $("#bookingTime").val()
     };
-
-    console.log("Payload being sent to backend:", JSON.stringify(reqData));
-    console.log("Sending data to backend:", reqData); // Debug log
 
     $.ajax({
         type: "POST",
@@ -168,7 +186,7 @@ function saveBooking() {
         contentType: 'application/json',
         success: function(response) {
             alert("Booking Added Successfully.");
-			$("#addBookingModal").modal("hide");  // ✅ hide modal
+            $("#addBookingModal").modal("hide");
             getBookingData();
         },
         error: function(xhr, status, error) {
@@ -180,7 +198,7 @@ function saveBooking() {
 $(document).ready(function() {
     getBookingData();
 
-    // Event delegation for edit and delete buttons
+    // Event delegation for Edit and Delete buttons
     $(document).on('click', '.booking_edit_btn', function() {
         openUpdateBookingModal(this);
     });
@@ -188,20 +206,8 @@ $(document).ready(function() {
     $(document).on('click', '.booking_delete_btn', function() {
         deleteBooking(this);
     });
+
+    $(document).on("click", ".book_now_btn", function() {
+        openBookingModal();
+    });
 });
-
-$(document).on("click", ".book_now_btn", function() {
-    alert("add booking");
-	$(".modalSpace1").load("/addBooking",function (){
-		$("#addBookingModal").modal("show");
-	});
-    
-
-    // Important: prevent duplicate binding on every clic
-    
-});
-
-
-
-
-   
