@@ -1,6 +1,6 @@
-let selectedSlotId = null;
+var selectedSlotId;
 
-$(document).ready(function () {
+
 
     // Book Now button click (from dynamically generated table)
     $(document).on('click', '.book_now_btn', function () {
@@ -48,4 +48,3 @@ $(document).ready(function () {
         });
     });
 
-});

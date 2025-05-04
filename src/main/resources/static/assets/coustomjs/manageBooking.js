@@ -34,37 +34,26 @@ function loadBookingTable(bookingJson) {
                 '<a href="javascript:" title="Delete" class="text-danger booking_delete_btn" data_id="' + item.bookingId + '"><i class="fa fa-trash"></i></a>' +
             '</td>';
 
-        // ✅ Conditionally show the Book Now button
-		if (item.parkingSlot && item.parkingSlot.status === "Vacant") {
-		    tableHTML += '<td>' +
-		        '<button class="btn btn-primary btn-sm book_now_btn" data_id="' + item.bookingId + '">Book</button>' +
-		    '</td>';
-		} else {
-		    tableHTML += '<td>-</td>';
-		}
-
-        tableHTML += '</tr>';
-        sl++;
-    });
-
-    if (table) table.destroy(); // Reset DataTable if already initialized
-    $("#bookingList tbody").html(tableHTML);
-
-    table = $('#bookingList').DataTable({
-        destroy: true,
-        retrieve: true,
-        paging: true,
-        searching: true
-    });
-
-    $(".booking_edit_btn").unbind("click").click(function() {
-        openUpdateBookingModal(this);
-    });
-
-    $(".booking_delete_btn").unbind("click").click(function() {
-        deleteBooking(this);
-    });
+    	sl=sl+1;
+	});
+    
+    if(table)
+		table.destroy();
+	$("#bookinglists tbody").html(tableHTML);
+	table = $('#bookinglists').DataTable();
+	
+	$(".booking_edit_btn").unbind("click");
+	
+	$(".booking_edit_btn").click(function(){
+		openUpdateBookingModal(this);});
+	
+	
+	$(".booking_delete_btn").unbind("click");
+    $(".booking_delete_btn").click(function(){
+		alert("delete");
+		deleteBooking(this);});
 }
+
 function openBookingModal() {
     $(".modalSpace1").load("/addBooking", function() {
         $("#addBookingModal").modal("show");
@@ -195,19 +184,3 @@ function saveBooking() {
     });
 }
 
-$(document).ready(function() {
-    getBookingData();
-
-    // Event delegation for Edit and Delete buttons
-    $(document).on('click', '.booking_edit_btn', function() {
-        openUpdateBookingModal(this);
-    });
-
-    $(document).on('click', '.booking_delete_btn', function() {
-        deleteBooking(this);
-    });
-
-    $(document).on("click", ".book_now_btn", function() {
-        openBookingModal();
-    });
-});

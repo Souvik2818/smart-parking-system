@@ -14,6 +14,8 @@ public interface BookingService {
     List<Booking> getAllBookings();
 
     Booking getBookingById(BookingRequestPojo Bookingpojo);
+    
+    List<Booking> getUserWiseBookingData(BookingRequestPojo Bookingpojo);
 
     Booking updateBooking(BookingRequestPojo Bookingpojo);
 

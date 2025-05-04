@@ -1,17 +1,17 @@
 $(document).ready(function() {
-	$("#manageDashboard").click(function() {
-		$(".modalSpace1").load("/dashboard", function() {
-			getFloorWithRooms();
-		});
-	});
 	
 	$("#manageUserData").click(function() {
-		
 		$(".modalSpace1").load("/manageusers", function() {
 			getUserData();
 		});
 	});
 
+	$("#managebooking").click(function () {
+	    $(".modalSpace1").load("/manageBooking", function () {
+	    	getBookingData(); 
+	    });
+	});
+	
 	$("#manageSlotData").click(function () {
 	    $(".modalSpace1").load("/manageSlot", function () {
 	        getSlotData(); 
@@ -20,43 +20,19 @@ $(document).ready(function() {
 	
 	$("#navViewSlots").click(function () {
 	    $(".modalSpace1").load("/viewSlots", function () {
-	        $.getScript("/assets/coustomjs/viewSlot.js", function () {
 	            getSlotData(); // Now safe to call
-	        });
-	    });
-	});
-
-	$("#managebooking").click(function () {
-		alert("managebooking");
-	    $(".modalSpace1").load("/manageBooking", function () {
-	         getBookingData(); 
 	    });
 	});
 	
 	$("#navBooking").click(function () {
-			alert("booking history");
-		    $(".modalSpace1").load("/bookingHistory", function () {
-		         loadBookingHistory(); 
-		    });
-		});
-	
-	
-
-	
-
-
-	
-
-	$("#manageDashboard").click(function() {
-		$(".modalSpace1").load("/dashboard", function() {
-			getFloorWithRooms();
-		});
+	    $(".modalSpace1").load("/bookingHistory", function () {
+	    	loadUserWiseBookingHistory(); 
+	    });
 	});
-	
+
 	$("#managelogout").click(function() {
 		var surl = window.location.origin+'/';
 		localStorage.removeItem("userId");
-		localStorage.removeItem("tanentId");
 		localStorage.removeItem("role");	
         window.location.replace(surl);
 	});

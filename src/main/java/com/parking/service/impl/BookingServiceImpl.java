@@ -139,4 +139,17 @@ public Booking updateBooking(BookingRequestPojo Bookingpojo) {
 	        }catch (Exception e) {
 	        	return false;   }
 	        }
+
+		@Override
+		public List<Booking> getUserWiseBookingData(BookingRequestPojo Bookingpojo) {
+			 try {
+				  List<Booking> bookinglist= bookingRepository.findByUser_Id(Bookingpojo.getId());
+				 
+				  return bookinglist;
+				 
+			 } catch (Exception e) {
+				 
+				 return null;
+			 }
+		}
 }

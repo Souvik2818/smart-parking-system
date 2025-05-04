@@ -26,11 +26,11 @@ function loadSlotTable(slotJson) {
             '<td>' + sl + '</td>' +
             '<td>' + item.slotNumber + '</td>' +
             '<td>' + item.location + '</td>' +
-            '<td>' + item.type + '</td>' +
+            '<td>' + item.vehicleCategory + '</td>' +
             '<td>' + item.price + '</td>' +
             '<td>' +
-                '<button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm book_now_btn" data-id="' + item.slotId + '">' +
-                '<i class="fa fa-car mr-1"></i> Book Now</button>' +
+            '<button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm book_now_btn" data-price="' + item.price + '" data-id="' + item.slotId + '">' +
+            '<i class="fa fa-car mr-1"></i> Book Now</button>' +
             '</td>' +
         '</tr>';
         sl++;
@@ -41,19 +41,63 @@ function loadSlotTable(slotJson) {
     table = $('#slotList').DataTable();
 
     $(".book_now_btn").unbind("click").click(function () {
-        let slotId = $(this).data("id");
-        bookSlot(slotId);
+        bookSlot(this);
     });
 }
 
-function bookSlot(slotId) {
-    alert("Book slot ID: " + slotId);
-
-    $(".modalSpace").load("/bookNow?id=" + slotId, function () {
-        $('#bookNowModal').modal('show');
+function bookSlot(obj) {  
+	
+	var bookid = $(obj).attr("data-id");
+	
+    alert("Book slot ID: " + bookid );
+    $(".modalSpace").load("/bookNow", function () {
+        $('#bookNowModal').modal();
+    	$('#hourlyrate').val($(obj).attr("data-price"));
+        $("#btnslotbooking").click(function() {
+			Bookingslot(obj);
+		});
+        
     });
 }
 
-$(document).ready(function () {
-    getSlotData();
-});
+
+function Bookingslot(obj) {
+	
+	const vehicleType = $('#vehicleType').val();
+    const vehicleNumber = $('#vehicleNo').val();
+    const checkInTime = $('#checkInTime').val();
+    const checkOutTime = $('#checkOutTime').val();
+    const paymentAmount = $('#paymentEstimate').val();    
+	var reqData = {
+			   userId: localStorage.getItem("userId"),
+	            slotId: $(obj).attr("data-id"),  // ✅ using dynamic slotId
+	            vehicleType: vehicleType,
+	            vehicleNo: vehicleNumber,
+	            checkInTime: checkInTime,
+	            checkOutTime: checkOutTime,
+	            paymentEstimate: paymentAmount,
+	            paymentMode: "cash",
+	            status: "Check In",
+	            bookingTime: new Date().toLocaleTimeString()
+			
+		}
+	
+	console.log(reqData);
+	 $.ajax({
+         type: "POST",
+         url: "/createBooking",
+         data: JSON.stringify(reqData),
+         contentType: 'application/json',
+         success: function (response) {
+             alert("Slot booked successfully!");
+             $('#bookNowModal').modal('hide');
+         },
+         error: function (xhr, status, error) {
+             alert("Failed to book slot. Please try again.");
+         }
+     });
+}
+
+
+
+

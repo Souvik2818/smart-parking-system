@@ -28,7 +28,7 @@ public class BookingController {
 	
 	 @RequestMapping("/manageBooking")
 	    public String manageBookingModal() {
-	        return "admin/modal/Managebooking";  // Return the JSP page for managing bookings
+	        return "admin/Managebooking";  // Return the JSP page for managing bookings
 	    }
 	 @RequestMapping("/updateBooking")
 	    public String updateBookingModal() {
@@ -83,6 +83,20 @@ public class BookingController {
 	        
 	        if (Objects.nonNull(bookingInstance)) {
 	            return new ResponseEntity<Booking>(bookingInstance, HttpStatus.OK);
+	        } else {
+	            return new ResponseEntity<String>("Not found", HttpStatus.BAD_REQUEST);
+	        }
+	    }
+	    
+	    
+	    @RequestMapping(value = "/getBookingByuserId_Ajax", method = RequestMethod.GET)
+	    public ResponseEntity<?> getBookingByUserWise(@RequestParam("id") String id) {
+	    	
+	        BookingRequestPojo bookingData = new BookingRequestPojo();
+	        bookingData.setId(id);
+	        List<Booking>  bookingInstance = bookingService.getUserWiseBookingData(bookingData);
+	        if (Objects.nonNull(bookingInstance)) {
+	            return new ResponseEntity<List<Booking>>(bookingInstance, HttpStatus.OK);
 	        } else {
 	            return new ResponseEntity<String>("Not found", HttpStatus.BAD_REQUEST);
 	        }

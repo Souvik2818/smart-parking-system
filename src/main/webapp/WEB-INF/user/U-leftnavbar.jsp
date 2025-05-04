@@ -29,6 +29,14 @@
 					</a>
 				</li>
 
+				<!-- View Slots -->
+				<li class="nav-item" id="navViewSlots">
+					<a href="#">
+						<i class="fas fa-th-list"></i>
+						<p>View Slots</p>
+					</a>
+				</li>
+				
 				<!-- Booking -->
 				<li class="nav-item" id="navBooking">
 					<a href="#">
@@ -37,13 +45,7 @@
 					</a>
 				</li>
 
-				<!-- View Slots -->
-				<li class="nav-item" id="navViewSlots">
-					<a href="#">
-						<i class="fas fa-th-list"></i>
-						<p>View Slots</p>
-					</a>
-				</li>
+				
 
 			</ul>
 

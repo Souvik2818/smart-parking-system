@@ -33,9 +33,5 @@
         </div>
     </div>
 </div>
-
-<!-- Placeholder for modal -->
-<div class="modalSpace"></div>
-
-<!-- JS to manage slot functionality -->
 <script src="<%= request.getContextPath() %>/assets/coustomjs/manageSlots.js"></script>
+<div class="modalSpace"></div>

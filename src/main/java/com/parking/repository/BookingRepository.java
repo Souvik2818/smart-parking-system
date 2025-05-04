@@ -1,5 +1,7 @@
 package com.parking.repository;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -9,4 +11,6 @@ import com.parking.model.Booking;
 
 public interface BookingRepository extends JpaRepository<Booking, String>{
 
+	
+	  List<Booking> findByUser_Id(String userId);
 }

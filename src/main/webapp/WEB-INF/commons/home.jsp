@@ -78,14 +78,9 @@
 		</div>
 	</div>
 </body>
-
-<script src="../assets/coustomjs/manageUsers.js"></script>
 <script src="../assets/coustomjs/manageData.js"></script>
-<script src="../assets/coustomjs/manageSlots.js"></script>
-<script src="../assets/coustomjs/manageBooking.js"></script>
 <script src="../assets/js/core/popper.min.js"></script>
 <script src="../assets/js/core/bootstrap.min.js"></script>
-
 <!-- jQuery UI -->
 <script
 	src="../assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>

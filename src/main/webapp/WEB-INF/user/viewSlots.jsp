@@ -21,26 +21,10 @@
                                     <th scope="col">Location</th>
                                     <th scope="col">Type</th>
                                     <th scope="col">Price</th>
-                                    <th scope="col">Action</th>
-
-									
+                                    <th scope="col">Action</th>									
                             </thead>
                             <tbody style="background-color: #ffffff;">
-                                <!-- Example row (to be dynamically filled by JS) -->
-                                <!--
-                                <tr>
-                                    <td>1</td>
-                                    <td>A101</td>
-                                    <td>Basement</td>
-                                    <td>Four Wheeler</td>
-                                    <td>50</td>
-                                    <td>
-                                        <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" onclick="bookSlot('A101')">
-                                            <i class="fa fa-car mr-1"></i> Book Now
-                                        </button>
-                                    </td>
-                                </tr>
-                                -->
+                              
                             </tbody>
                         </table>
                     </div>
@@ -51,13 +35,5 @@
     </div>
 </div>
 
-<!-- Modal container -->
+<script src="<%=request.getContextPath()%>/assets/coustomjs/viewSlots.js"></script>
 <div class="modalSpace"></div>
-
-
-
-<script src="../assets/coustomjs/viewSlots.js"></script>
-<script src="../assets/coustomjs/bookNow.js"></script>
-
-</body>
-</html>

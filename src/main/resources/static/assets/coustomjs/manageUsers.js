@@ -50,7 +50,6 @@ function loadUserTable(userJson) {
 	$(".us_edit_btn").unbind("click");
 	
 	$(".us_edit_btn").click(function(){
-		alert("update");
 		openUpdateUserModal(this);});
 	
 	
@@ -118,8 +117,6 @@ function updateUser() {
 			data : JSON.stringify(reqData),
 			contentType : 'application/json',
 			success : function(response) {
-				console.log(reqData);
-				console.log(response);
 				alert("User Update Successfully, Thank You...");
 				$("#updateUser").modal("hide");
 				getUserData();
