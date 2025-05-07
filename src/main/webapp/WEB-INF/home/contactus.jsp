@@ -99,15 +99,15 @@
     <h2>Contact Us</h2>
 
     <div class="contact-item">
-        <span class="icon">📧</span><strong>Email:</strong> souviksingharoy1211@gmail.com
+        <span class="icon">📧</span><strong>Email:</strong> dasankit76538@gmail.com
     </div>
 
     <div class="contact-item">
-        <span class="icon">📞</span><strong>Phone:</strong> +91 7008347013
+        <span class="icon">📞</span><strong>Phone:</strong> +91 9348501351
     </div>
 
     <div class="contact-item">
-        <span class="icon">📸</span><strong>Instagram:</strong> <a style="color: #1e90ff;" href="https://www.instagram.com/souvik_singha_roy" target="_blank">@souvik_singha_roy</a>
+        <span class="icon">📸</span><strong>Instagram:</strong> <a style="color: #1e90ff;" href="https://www.instagram.com/ankit_ds3/s"_blank">@ankit_das</a>
     </div>
 </div>
 

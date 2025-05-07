@@ -32,6 +32,7 @@ function populateBookingTable(data) {
 						'<td>'+item.bookingId+'</td>'+
 						'<td>'+item.vehicleNumber+'</td>'+
 						'<td>'+item.vehicleType+'</td>'+
+						'<td>'+item.vehicleCategory+'</td>'+
 						'<td>'+item.checkInTime+'</td>'+
 						'<td>'+item.checkOutTime+'</td>'+
 						'<td>'+item.slotNumber+'</td>'+

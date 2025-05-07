@@ -32,30 +32,36 @@ public  class BookingServiceImpl implements BookingService {
 	    public BookingServiceImpl() {
 	    }
 
+
 	    @Override
 	    public Booking createBooking(BookingRequestPojo Bookingpojo) {
 	        try {
 	            Booking bookingData = new Booking();
 	            BeanUtils.copyProperties(Bookingpojo, bookingData);
-	            
-	            //Fetch User and slot entities from DB before setting them
-	           User user = userRepository.findById(Bookingpojo.getUserId()) 
-	        		   .orElseThrow(()-> new RuntimeException("User not found"));
-	         	   
-	        		   ParkingSlot slot1 = parkingSlotRepository.findById(Bookingpojo.getSlotId())
-	       					.orElseThrow(() -> new RuntimeException("Slot not found"));
-	       			
-	           
-	           // Set User and Slot in bookingData
-	           bookingData.setUser(user);
-	           bookingData.setParkingSlot(slot1);
-	           bookingData.setSlotNumber(slot1.getSlotNumber());
-	           return bookingRepository.save(bookingData);
-	        }catch  (Exception e) {
-	        	e.printStackTrace();
+
+	            // Check if userId is not null before fetching user
+	            if (Bookingpojo.getUserId() != null) {
+	                User user = userRepository.findById(Bookingpojo.getUserId())
+	                        .orElseThrow(() -> new RuntimeException("User not found"));
+	                bookingData.setUser(user);
+	            }
+
+	            // Always fetch and set the parking slot
+	            ParkingSlot slot1 = parkingSlotRepository.findById(Bookingpojo.getSlotId())
+	                    .orElseThrow(() -> new RuntimeException("Slot not found"));
+	            bookingData.setParkingSlot(slot1);
+	            bookingData.setSlotNumber(slot1.getSlotNumber());
+
+	            // Update slot status
+	            slot1.setStatus("Occupied");
+
+	            return bookingRepository.save(bookingData);
+	        } catch (Exception e) {
+	            e.printStackTrace();
 	        }
-			return null;
+	        return null;
 	    }
+
 	    
 	    public List<Booking> getAllBookings(){
 	    	
@@ -90,7 +96,7 @@ public Booking updateBooking(BookingRequestPojo Bookingpojo) {
 		Optional<Booking> bookingOpt = bookingRepository.findById(Bookingpojo.getId());
 		if (bookingOpt.isPresent()) {
 			Booking bookingInstance = bookingOpt.get();
-			
+			System.out.println(Bookingpojo.getUserId());
 			//Fetch User and Slot entities from DB before setting them
 			User user = userRepository.findById(Bookingpojo.getUserId())
 					.orElseThrow(() -> new RuntimeException("User not found"));
@@ -100,7 +106,6 @@ public Booking updateBooking(BookingRequestPojo Bookingpojo) {
 			//Set User and Slot in bookingInstance
 			bookingInstance.setUser(user);
 			bookingInstance.setParkingSlot(slot);
-			
 		
 			bookingInstance.setBookingTime(Bookingpojo.getBookingTime());
 			bookingInstance.setCheckInTime(Bookingpojo.getCheckInTime());
@@ -114,7 +119,7 @@ public Booking updateBooking(BookingRequestPojo Bookingpojo) {
 			bookingInstance.setPaymentMode(Bookingpojo.getPaymentMode());
 			bookingInstance.setSlotNumber(Bookingpojo.getSlotNumber());
 			
-			
+			System.out.println(bookingInstance);
 			bookingInstance = bookingRepository.save(bookingInstance);
 			return bookingInstance;
 		} else {
@@ -122,6 +127,7 @@ public Booking updateBooking(BookingRequestPojo Bookingpojo) {
 		}
 	}catch (Exception e) {
 		
+		e.printStackTrace();
 		return null;
 	}
 }

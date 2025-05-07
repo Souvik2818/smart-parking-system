@@ -16,12 +16,13 @@ import javax.validation.constraints.NotNull;
 
 public class Booking implements Serializable {
 
+
 	@Id
     @Column(name = "BOOKING_ID", length = 100)
     private String bookingId = UUID.randomUUID().toString().toUpperCase();
 
     @ManyToOne
-    @JoinColumn(name = "USER_ID", nullable = false)
+    @JoinColumn(name = "USER_ID", nullable = true)
     private User user;
 
     @ManyToOne

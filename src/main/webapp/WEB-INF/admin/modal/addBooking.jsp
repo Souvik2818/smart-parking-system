@@ -47,14 +47,11 @@
 
             <div class="modal-body">
 
-                <div class="form-group">
-                    <label for="userId">UserId</label>
-                    <input type="text" class="form-control" id="userId" name="userId" required>
-                </div>
+             
 
                 <div class="form-group">
                     <label for="slotId">SlotId</label>
-                    <input type="text" class="form-control" id="slotId" name="slotId" required>
+                    <input type="text" class="form-control" id="slotId" name="slotId" required readonly>
                 </div>
 
                 <div class="form-group">
@@ -71,14 +68,23 @@
                     <label for="checkOutTime">Check-Out Time</label>
                     <input type="datetime-local" class="form-control" id="checkOutTime" name="checkOutTime" required>
                 </div>
+				
+				<div class="form-group">
+				    <label for="bookingType">Booking Type</label>
+				    <select class="form-control" id="bookingType" name="bookingType" required>
+				        <option value="">-- Select Booking Type --</option>
+				        <option value="Online">Online</option>
+				        <option value="Offline">Offline</option>
+				    </select>
+				</div>
+
 
                 <div class="form-group">
                     <label for="status">Status</label>
                     <select class="form-control" id="status" name="status" required>
                         <option value="">-- Select Status --</option>
-                        <option value="Booked">Booked</option>
-                        <option value="Vacant">Vacant</option>
-                        <option value="UnderMaintainance">Under Maintainance</option>
+                        <option value="Check-In">Check-In</option>
+                        <option value="Check-Out">Check-Out</option>
                         <option value="Cancelled">Cancelled</option>
                     </select>
                 </div>
@@ -93,7 +99,7 @@
 				                   <select class="form-control" id="vehicleCategory" name="vehicleCategory" required>
 				                       <option value="">-- Select Type --</option>
 				                       <option value="EV">EV</option>
-				                       <option value="NonEv">NON-EV</option>
+				                       <option value="NON-EV">NON-EV</option>
 				                   </select>
 				               </div>
 

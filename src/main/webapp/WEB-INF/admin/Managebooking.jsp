@@ -4,9 +4,7 @@
             <div class="card full-height">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="card-title mb-0">Manage Bookings</h4>
-                    <button class="btn btn-success" id="add_booking">
-                        <i class="fa fa-plus"></i>&nbsp;Add Booking
-                    </button>
+                
                 </div>
 
                 <div class="card-body">
@@ -23,6 +21,8 @@
               						 <th scope="col">Booking Type</th>
                						 <th scope="col">Status</th>
               						 <th scope="col">Action</th>
+									
+									 
                
                             </tr>
                       </thead>
@@ -33,5 +33,7 @@
         </div>
     </div>
 </div>
-<script src="<%=request.getContextPath()%>/assets/coustomjs/manageBooking.js"></script>
+
 <div class="modalSpace"></div>
+
+<script src="../assets/coustomjs/manageBooking.js"></script>

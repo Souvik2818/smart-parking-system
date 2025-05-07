@@ -22,6 +22,7 @@
                                 <th>Vehicle Type</th>
                                 <th>Price</th>
                                 <th>Options</th>
+								<th>Action</th>
                             </tr>
                         </thead>
                         <tbody>

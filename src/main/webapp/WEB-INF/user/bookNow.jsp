@@ -23,14 +23,15 @@
                
                     <div class="row">
                         <div class="col-sm-6">
-                            <label class="control-label required">Role: <span class="w3l-star">*</span></label>
-                            <select class="form-control" id="vehicleType" required>
-                 			 <option value="" disabled selected>Select Vehicle Type</option>
-                 			 <option value="Four Wheeler">Four Wheeler</option>
-                  			<option value="Two Wheeler">Two Wheeler</option>
-                 			 <option value="EV">EV</option>
-                			</select>
+                            <label class="control-label required">Vehicle Type <span class="w3l-star">*</span></label>
+                             <input type="text" class="form-control" id="vehicleType" readonly>
                         </div>
+						
+						<div class="col-sm-4">
+						        <label class="control-label required">Vehicle Category <span class="w3l-star">*</span></label>
+								<input type="text" class="form-control" id="Categoryvehicle" readonly>
+						    </div>
+												
                         <div class="col-sm-6">
                             <label class="control-label required">Vehicle Number: <span class="w3l-star">*</span></label>
                            <input type="text" class="form-control" id="vehicleNo" placeholder="Enter Vehicle Number" required>
@@ -73,9 +74,8 @@
     </div>
 </div>
 
-
+<script src="<%=request.getContextPath()%>/assets/coustomjs/viewSlots.js"></script>
 <script type="text/javascript">
-
 function updatePaymentEstimate() {
     const price = parseFloat($("#hourlyrate").val()); // Get hourly rate
     const checkinVal = $('#checkInTime').val();

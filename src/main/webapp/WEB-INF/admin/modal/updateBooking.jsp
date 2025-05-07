@@ -1,5 +1,5 @@
 <div id="updateBooking" class="modal fade" role="dialog">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
 
             <!-- Modal Header -->
@@ -20,29 +20,47 @@
                         </div>
                     </div>
 
-                    <!-- Row 2: Vehicle Type & Status -->
+                    <!-- Row 2: Vehicle Type & Vehicle Category -->
                     <div class="row mt-3">
                         <div class="col-sm-6">
                             <label class="control-label required">Vehicle Type: <span class="w3l-star">*</span></label>
                             <select class="form-control" id="editVehicleType">
                                 <option value="">Select Type</option>
-                                <option value="EV">EV</option>
                                 <option value="Two Wheeler">Two Wheeler</option>
                                 <option value="Four Wheeler">Four Wheeler</option>
                             </select>
                         </div>
                         <div class="col-sm-6">
-                            <label class="control-label required">Status: <span class="w3l-star">*</span></label>
-                            <select class="form-control" id="editBookingStatus">
-                                <option value="">Select Status</option>
-                                <option value="Active">Active</option>
-                                <option value="Completed">Completed</option>
-                                <option value="Cancelled">Cancelled</option>
+                            <label class="control-label required">Vehicle Category: <span class="w3l-star">*</span></label>
+                            <select class="form-control" id="editVehicleCategory">
+                                <option value="">Select Category</option>
+                                <option value="EV">EV</option>
+                                <option value="NON-EV">NON-EV</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Row 3: Check-In & Check-Out -->
+                    <!-- Row 3: Status & Booking Type -->
+                    <div class="row mt-3">
+                        <div class="col-sm-6">
+                            <label class="control-label required">Status: <span class="w3l-star">*</span></label>
+                            <select class="form-control" id="editBookingStatus">
+                                <option value="">Select Status</option>
+                                <option value="Check-Out">Check-Out</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="control-label required">Booking Type: <span class="w3l-star">*</span></label>
+                            <select class="form-control" id="editBookingType">
+                                <option value="">Select Booking Type</option>
+                                <option value="Online">Online</option>
+                                <option value="Offline">Offline</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Check-In & Check-Out -->
                     <div class="row mt-3">
                         <div class="col-sm-6">
                             <label class="control-label required">Check-In Time: <span class="w3l-star">*</span></label>
@@ -54,10 +72,10 @@
                         </div>
                     </div>
 
-                    <!-- Row 4: Payment Amount -->
+                    <!-- Row 5: Payment Amount -->
                     <div class="row mt-3">
                         <div class="col-sm-12">
-                            <label class="control-label required">Payment Amount (₹): <span class="w3l-star">*</span></label>
+                            <label class="control-label required">Payment Amount: <span class="w3l-star">*</span></label>
                             <input class="form-control" type="number" id="editPaymentAmount" placeholder="Enter Payment Amount" min="0" />
                         </div>
                     </div>
@@ -75,9 +93,3 @@
         </div>
     </div>
 </div>
-<!-- jQuery (must come before Bootstrap JS) -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<!-- Bootstrap JS Bundle (includes Popper.js) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-

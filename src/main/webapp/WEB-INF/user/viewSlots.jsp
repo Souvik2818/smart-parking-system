@@ -19,7 +19,9 @@
                                     <th scope="col">Sl. No</th>
                                     <th scope="col">Slot Number</th>
                                     <th scope="col">Location</th>
-                                    <th scope="col">Type</th>
+									<th scope="col">status</th>
+									<th scope="col">Vehicle Category</th>
+                                    <th scope="col">Vehicle Type</th>
                                     <th scope="col">Price</th>
                                     <th scope="col">Action</th>									
                             </thead>

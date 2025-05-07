@@ -12,7 +12,8 @@ var selectedSlotId;
     $('#bookNowForm').submit(function (e) {
         e.preventDefault();
 
-        const vehicleType = $('#vehicleType').val();
+        const vehicleType = $('#vehicleType').val(response.vehicleType);
+		const Categoryvehicle = $("#Categoryvehicle").val();
         const vehicleNumber = $('#vehicleNo').val();
         const checkInTime = $('#checkInTime').val();
         const checkOutTime = $('#checkOutTime').val();
@@ -24,15 +25,18 @@ var selectedSlotId;
             userId: localStorage.getItem("userId"),
             slotId: selectedSlotId,  // ✅ using dynamic slotId
             vehicleType: vehicleType,
-            vehicleNo: vehicleNumber,
+			vehicleCategory: Categoryvehicle,
+            vehicleNumber: vehicleNumber,
             checkInTime: checkInTime,
             checkOutTime: checkOutTime,
-            paymentEstimate: paymentAmount,
+            paymentAmount: paymentAmount,
             paymentMode: "cash",
-            status: "Check In",
+            status: "Booked",
+			bookingType: "Online",
             bookingTime: new Date().toLocaleTimeString()
         };
 
+		console.log(bookingData);
         $.ajax({
             type: "POST",
             url: "/createBooking",

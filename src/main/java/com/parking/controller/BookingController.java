@@ -53,8 +53,10 @@ public class BookingController {
 
 	 @RequestMapping(value="/createBooking" ,method=RequestMethod.POST)
 	 public ResponseEntity<?> createBooking(@RequestBody BookingRequestPojo booking) {
+	    System.out.print(booking.getSlotId());
+	    System.out.print(booking.getUserId());
 	    
-		 Booking bookinginstance = bookingService.createBooking(booking);
+	    Booking bookinginstance = bookingService.createBooking(booking);
 
 	     if (Objects.nonNull(bookinginstance)) {
 	         return new ResponseEntity<Booking>(bookinginstance, HttpStatus.OK);
@@ -105,8 +107,9 @@ public class BookingController {
 	    @RequestMapping(value = "/updateBooking_Ajax", method = RequestMethod.PUT)
 	    public ResponseEntity<?> updateBooking(@RequestParam("id") String id, @RequestBody BookingRequestPojo bookingData) throws Exception {
 	        
-	     bookingData.setId(id);
-	     Booking bookinginstance = bookingService.updateBooking(bookingData);
+	    	bookingData.setId(id);
+	    	System.out.print(bookingData.getUserId());
+	     	     Booking bookinginstance = bookingService.updateBooking(bookingData);
 
 	        if (Objects.nonNull(bookinginstance)) {
 	            return new ResponseEntity<Booking>(bookinginstance, HttpStatus.OK);

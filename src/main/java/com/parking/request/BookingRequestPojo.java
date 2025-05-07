@@ -2,13 +2,13 @@ package com.parking.request;
 
 public class BookingRequestPojo {
 
-	private String Id;
+	private String id;
     public String getId() {
-		return Id;
+		return id;
 	}
 
 	public void setId(String id) {
-		Id = id;
+		this.id = id;
 	}
 
 	private String userId;

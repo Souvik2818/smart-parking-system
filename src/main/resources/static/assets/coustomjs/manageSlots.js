@@ -41,6 +41,7 @@ function loadSlotTable(slotJson) {
             '<td><a href="javascript:" title="Edit" class="text-warning slot_edit_btn" data_id="' + item.slotId + '"><i class="fa fa-edit"></i></a> &nbsp;&nbsp;&nbsp;' +
             '<a href="javascript:" title="Delete" class="text-danger slot_delete_btn" data_id="' + item.slotId + '"><i class="fa fa-trash"></i></a>' +
             '</td>' +
+			'<td>' + generateBookingButton(item) + '</td>' +
             '</tr>';
         sl++;
     });
@@ -68,6 +69,31 @@ function openUpdateSlotModal(obj) {
             if (slotValidation()) {
                 updateSlot();
             }
+        });
+    });
+}
+function generateBookingButton(item) {
+    if (item.status === "Vacant") {
+        return '<button class="btn btn-sm btn-success" onclick="openBookingModal(\'' + item.slotId + '\', \'' + item.slotId + '\')">Book</button>';
+    } else {
+        return `<button class="btn btn-sm btn-light" disabled title="Slot Not Available">
+                    <i class="fas fa-ban"></i>
+                </button>`;
+    }
+}
+
+function openBookingModal(slotId, bookingId) {
+    $(".modalSpace").load("/addBooking", function() {
+        $("#addBookingModal").modal();
+
+        // Fill slotId in form
+        $("#slotId").val(slotId);
+
+
+        // Save booking with correct slotId
+        $("#Submit1").click(function(e) {
+            e.preventDefault(); // prevent default form submission
+            saveBooking(slotId,bookingId);
         });
     });
 }
@@ -207,3 +233,36 @@ function slotValidation() {
 $(document).ready(function() {
     getSlotData();
 });
+function saveBooking(slotId,bookingId) {
+	 $("#slotId").val(slotId);
+    var reqData = {
+		
+		 slotId: slotId, 
+        vehicleNumber: $("#vehicleNumber").val(),
+        vehicleCategory: $("#vehicleCategory").val(),
+        vehicleType: $("#vehicleType").val(),
+        checkInTime: $("#checkInTime").val(),
+        checkOutTime: $("#checkOutTime").val(),
+        bookingType: $("#bookingType").val(),
+        status: $("#status").val(),
+        paymentAmount: $("#paymentAmount").val(),
+        paymentMode: $("#paymentMode").val(),
+        bookingTime: $("#bookingTime").val()
+    };
+
+	console.log(reqData);
+    $.ajax({
+        type: "POST",
+        url: "/createBooking",
+        data: JSON.stringify(reqData),
+        contentType: 'application/json',
+        success: function(response) {
+            alert("Booking Added Successfully.");
+            $("#addBookingModal").modal("hide");
+            getBookingData();
+        },
+        error: function(xhr, status, error) {
+            alert("Error: " + (xhr.responseJSON?.error || "An error occurred. Please try again."));
+        }
+    });
+}

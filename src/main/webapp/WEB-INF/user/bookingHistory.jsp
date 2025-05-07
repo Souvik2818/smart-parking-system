@@ -14,6 +14,7 @@
                   <th scope="col">Booking ID</th>
                   <th scope="col">Vehicle Number</th>
                   <th scope="col">Vehicle Type</th>
+				  <th scope="col">Vehicle Category</th>
                   <th scope="col">Check-in Time</th>
                   <th scope="col">Check-out Time</th>
                   <th scope="col">Slot Number</th>
