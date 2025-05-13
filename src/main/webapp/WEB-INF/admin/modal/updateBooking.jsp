@@ -46,6 +46,7 @@
                             <label class="control-label required">Status: <span class="w3l-star">*</span></label>
                             <select class="form-control" id="editBookingStatus">
                                 <option value="">Select Status</option>
+								<option value="Check-In">Check-In</option>
                                 <option value="Check-Out">Check-Out</option>
                                 <option value="Cancelled">Cancelled</option>
                             </select>
@@ -64,7 +65,7 @@
                     <div class="row mt-3">
                         <div class="col-sm-6">
                             <label class="control-label required">Check-In Time: <span class="w3l-star">*</span></label>
-                            <input class="form-control" type="datetime-local" id="editCheckInTime" />
+                            <input class="form-control" type="datetime-local" id="editCheckInTime" readonly />
                         </div>
                         <div class="col-sm-6">
                             <label class="control-label required">Check-Out Time: <span class="w3l-star">*</span></label>
@@ -76,7 +77,7 @@
                     <div class="row mt-3">
                         <div class="col-sm-12">
                             <label class="control-label required">Payment Amount: <span class="w3l-star">*</span></label>
-                            <input class="form-control" type="number" id="editPaymentAmount" placeholder="Enter Payment Amount" min="0" />
+                            <input class="form-control" type="number" id="editPaymentAmount" placeholder="Enter Payment Amount" min="0" readonly />
                         </div>
                     </div>
 

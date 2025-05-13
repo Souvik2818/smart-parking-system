@@ -32,10 +32,27 @@ public class ParkingSlot implements Serializable {
     
     @Column(name = "price", nullable = false)
     private String price;
+    
+    @Column(name = "slot_image")
+    private String slotImage;
 
     public String getPrice() {
 		return price;
 	}
+
+	
+
+	public String getSlotImage() {
+		return slotImage;
+	}
+
+
+
+	public void setSlotImage(String slotImage) {
+		this.slotImage = slotImage;
+	}
+
+
 
 	public void setPrice(String price) {
 		this.price = price;

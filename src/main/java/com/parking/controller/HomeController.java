@@ -56,5 +56,11 @@ public class HomeController {
 	public String logout() {
 		return "commons/login";
 	}
+	
+	@RequestMapping("/editProfile")
+	public String profile() {
+		return "user/editProfile";
+	}
+	
 
 }

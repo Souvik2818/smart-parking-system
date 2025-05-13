@@ -109,6 +109,7 @@ public class BookingController {
 	        
 	    	bookingData.setId(id);
 	    	System.out.print(bookingData.getUserId());
+	    	System.out.print(bookingData.getSlotId());
 	     	     Booking bookinginstance = bookingService.updateBooking(bookingData);
 
 	        if (Objects.nonNull(bookinginstance)) {

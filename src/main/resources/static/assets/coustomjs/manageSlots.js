@@ -74,7 +74,7 @@ function openUpdateSlotModal(obj) {
 }
 function generateBookingButton(item) {
     if (item.status === "Vacant") {
-        return '<button class="btn btn-sm btn-success" onclick="openBookingModal(\'' + item.slotId + '\', \'' + item.slotId + '\')">Book</button>';
+        return '<button class="btn btn-sm btn-success" onclick="openBookingModal(\'' + item.slotId + '\', \'' + item.vehicleType + '\',\'' + item.vehicleCategory + '\',\'' + item.price + '\')">Book</button>';
     } else {
         return `<button class="btn btn-sm btn-light" disabled title="Slot Not Available">
                     <i class="fas fa-ban"></i>
@@ -82,18 +82,45 @@ function generateBookingButton(item) {
     }
 }
 
-function openBookingModal(slotId, bookingId) {
-    $(".modalSpace").load("/addBooking", function() {
+function openBookingModal(slotId, vehicleType, vehicleCategory, price) {
+    $(".modalSpace").load("/addBooking", function () {
         $("#addBookingModal").modal();
 
-        // Fill slotId in form
+        // Fill form values
         $("#slotId").val(slotId);
+        $("#vehicleType").val(vehicleType);
+        $("#vehiclecategory").val(vehicleCategory);
+        $("#price").val(price);
+        $("#bookingTime").val(new Date().toLocaleTimeString());
 
+        const hourlyRate = parseFloat(price);
 
-        // Save booking with correct slotId
-        $("#Submit1").click(function(e) {
-            e.preventDefault(); // prevent default form submission
-            saveBooking(slotId,bookingId);
+        // Function to calculate and set total price
+        function calculateTotal() {
+            const checkinVal = $('#checkInTime').val();
+            const checkoutVal = $('#checkOutTime').val();
+
+            if (checkinVal && checkoutVal) {
+                const checkin = new Date(checkinVal);
+                const checkout = new Date(checkoutVal);
+
+                if (checkout > checkin) {
+                    const hours = Math.ceil((checkout - checkin) / (1000 * 60 * 60));
+                    const total = hours * hourlyRate;
+                    $('#paymentAmount').val(total);
+                } else {
+                    $('#paymentAmount').val('');
+                }
+            }
+        }
+
+        // Attach event listeners
+        $('#checkInTime, #checkOutTime').on('change', calculateTotal);
+
+        // Save booking
+        $("#Submit1").click(function (e) {
+            e.preventDefault();
+            saveBooking(slotId, vehicleType);
         });
     });
 }
@@ -172,7 +199,8 @@ function saveSlot() {
         status: $("#status").val(),
         vehicleCategory: $("#editCategory").val(),
         vehicleType: $("#editType").val(),
-        price: $("#price").val()
+        price: $("#price").val(),
+		slotImage: $("#slotimage").val()
     };
 
     if (!reqData.slotNumber || !reqData.location || !reqData.status || !reqData.vehicleCategory || !reqData.vehicleType || !reqData.price) {
@@ -233,35 +261,38 @@ function slotValidation() {
 $(document).ready(function() {
     getSlotData();
 });
-function saveBooking(slotId,bookingId) {
-	 $("#slotId").val(slotId);
+function saveBooking(slotId, vehicleType) {
+    // Set vehicleType field with the passed value
+    $("#vehicleType").val(vehicleType);
+	$("#slotId").val(slotId);
+
     var reqData = {
-		
-		 slotId: slotId, 
+        slotId: slotId,
         vehicleNumber: $("#vehicleNumber").val(),
-        vehicleCategory: $("#vehicleCategory").val(),
-        vehicleType: $("#vehicleType").val(),
+        vehicleCategory: $("#vehiclecategory").val(),
+        vehicleType: $("#vehicleType").val(), // Now fetched from the input (already set above)
         checkInTime: $("#checkInTime").val(),
         checkOutTime: $("#checkOutTime").val(),
-        bookingType: $("#bookingType").val(),
-        status: $("#status").val(),
+        bookingType: "Offline",
+        status: "Check-In",
         paymentAmount: $("#paymentAmount").val(),
         paymentMode: $("#paymentMode").val(),
-        bookingTime: $("#bookingTime").val()
+        bookingTime: new Date().toLocaleTimeString()
     };
 
-	console.log(reqData);
+    console.log(reqData);
+
     $.ajax({
         type: "POST",
         url: "/createBooking",
         data: JSON.stringify(reqData),
         contentType: 'application/json',
-        success: function(response) {
+        success: function (response) {
             alert("Booking Added Successfully.");
-            $("#addBookingModal").modal("hide");
-            getBookingData();
+            $("#addBookingModal").modal('hide');
+            getBookingData(); // ensure this function exists
         },
-        error: function(xhr, status, error) {
+        error: function (xhr, status, error) {
             alert("Error: " + (xhr.responseJSON?.error || "An error occurred. Please try again."));
         }
     });

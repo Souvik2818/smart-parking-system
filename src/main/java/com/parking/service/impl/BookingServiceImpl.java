@@ -15,6 +15,8 @@ import com.parking.repository.ParkingSlotRepository;
 import com.parking.repository.UserRepository;
 import com.parking.request.BookingRequestPojo;
 import com.parking.service.BookingService;
+import com.parking.service.MailService;
+
 
 @Service
 public  class BookingServiceImpl implements BookingService {
@@ -27,27 +29,31 @@ public  class BookingServiceImpl implements BookingService {
 
 	    @Autowired
 	    private UserRepository userRepository;
+	    @Autowired
+		private MailService mailService;
 
 	   
 	    public BookingServiceImpl() {
 	    }
 
 
+	    
 	    @Override
-	    public Booking createBooking(BookingRequestPojo Bookingpojo) {
+	    public Booking createBooking(BookingRequestPojo bookingPojo) {
 	        try {
 	            Booking bookingData = new Booking();
-	            BeanUtils.copyProperties(Bookingpojo, bookingData);
+	            BeanUtils.copyProperties(bookingPojo, bookingData);
 
-	            // Check if userId is not null before fetching user
-	            if (Bookingpojo.getUserId() != null) {
-	                User user = userRepository.findById(Bookingpojo.getUserId())
+	            // Fetch User
+	            User user = null;
+	            if (bookingPojo.getUserId() != null) {
+	                user = userRepository.findById(bookingPojo.getUserId())
 	                        .orElseThrow(() -> new RuntimeException("User not found"));
 	                bookingData.setUser(user);
 	            }
 
-	            // Always fetch and set the parking slot
-	            ParkingSlot slot1 = parkingSlotRepository.findById(Bookingpojo.getSlotId())
+	            // Fetch Parking Slot
+	            ParkingSlot slot1 = parkingSlotRepository.findById(bookingPojo.getSlotId())
 	                    .orElseThrow(() -> new RuntimeException("Slot not found"));
 	            bookingData.setParkingSlot(slot1);
 	            bookingData.setSlotNumber(slot1.getSlotNumber());
@@ -55,12 +61,26 @@ public  class BookingServiceImpl implements BookingService {
 	            // Update slot status
 	            slot1.setStatus("Occupied");
 
+	            // Send confirmation email
+	            if (user != null) {
+	                mailService.sendBookingConfirmation(
+	                        user.getEmail(),
+	                        "Booking Confirmed",
+	                        user.getUserName(),
+	                        slot1.getSlotNumber(),
+	                        bookingData.getCheckInTime(),
+	                        bookingData.getCheckOutTime(),
+	                        bookingData.getPaymentAmount()
+	                );
+	            }
+
 	            return bookingRepository.save(bookingData);
 	        } catch (Exception e) {
 	            e.printStackTrace();
 	        }
 	        return null;
 	    }
+	
 
 	    
 	    public List<Booking> getAllBookings(){
@@ -96,6 +116,7 @@ public Booking updateBooking(BookingRequestPojo Bookingpojo) {
 		Optional<Booking> bookingOpt = bookingRepository.findById(Bookingpojo.getId());
 		if (bookingOpt.isPresent()) {
 			Booking bookingInstance = bookingOpt.get();
+			System.out.println(Bookingpojo.getSlotId());
 			System.out.println(Bookingpojo.getUserId());
 			//Fetch User and Slot entities from DB before setting them
 			User user = userRepository.findById(Bookingpojo.getUserId())

@@ -65,6 +65,14 @@
 					                        </select>
 					                    </div>
 					                </div>
+									
+									<div class="row">
+									                        <div class="col-sm-12">
+									                            <label class="control-label required">Slot Image: <span class="w3l-star">*</span></label>
+									                            <input class="form-control" type="text" id="slotimage" placeholder="Enter Slot Image" />
+									                        </div>
+									                    </div>	
+									
                     <!-- Row 4: Price in ₹ -->
                     <div class="row mt-3">
                         <div class="col-sm-12">

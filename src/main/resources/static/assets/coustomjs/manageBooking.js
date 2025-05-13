@@ -41,6 +41,7 @@ function loadBookingTable(data) {
             <td>${item.checkInTime}</td>
             <td>${item.checkOutTime}</td>
             <td>${item.bookingType}</td>
+			<td>${item.paymentAmount}</td>
             <td>${item.status}</td>
             <td>
 			<a href="javascript:" class="text-warning booking_edit_btn" 
@@ -81,9 +82,32 @@ function openUpdateBookingModal(obj) {
 
         $("#updateBooking").modal("show");
 
+        // Attach update button event
         $("#btnUpdateBooking").off("click").on("click", function () {
             updateBooking();
         });
+
+        // Calculate total amount dynamically
+        function calculateUpdatedTotal() {
+            const checkinVal = $('#editCheckInTime').val();
+            const checkoutVal = $('#editCheckOutTime').val();
+            const hourlyRate = parseFloat(selectedBooking.parkingSlot.price || 0);
+
+            if (checkinVal && checkoutVal) {
+                const checkin = new Date(checkinVal);
+                const checkout = new Date(checkoutVal);
+
+                if (checkout > checkin && !isNaN(hourlyRate)) {
+                    const hours = Math.ceil((checkout - checkin) / (1000 * 60 * 60));
+                    const total = hours * hourlyRate;
+                    $('#editPaymentAmount').val(total);
+                } else {
+                    $('#editPaymentAmount').val('');
+                }
+            }
+        }
+
+        $('#editCheckInTime, #editCheckOutTime').on('change', calculateUpdatedTotal);
     });
 }
 
@@ -105,11 +129,16 @@ function deleteBooking(obj) {
     });
 }
 
-function updateBooking() {
+function updateBooking() { 
     const reqData = {
-        userId: selectedBooking.userId,
+		slotId:selectedBooking.parkingSlot.slotId,
+		userId: selectedBooking.user?.id || selectedBooking.userId,
         id: selectedBooking.bookingId,
+		 bookingTime: new Date().toLocaleTimeString(),
         vehicleNumber: $("#editVehicleNumber").val(),
+		slotNumber:selectedBooking.slotNumber,
+		paymentMode:selectedBooking.paymentMode,
+		paymentAmount: $("#editPaymentAmount").val(),
         vehicleCategory: $("#editVehicleCategory").val(),
         vehicleType: $("#editVehicleType").val(),
         checkInTime: $("#editCheckInTime").val(),
@@ -117,7 +146,7 @@ function updateBooking() {
         bookingType: $("#editBookingType").val(),
         status: $("#editBookingStatus").val(),
     };
-
+console.log(reqData);
     $.ajax({
         type: "PUT",
         url: "/updateBooking_Ajax?id=" + selectedBooking.bookingId,

@@ -29,6 +29,12 @@ $(document).ready(function() {
 	    	loadUserWiseBookingHistory(); 
 	    });
 	});
+	
+	$("#profile").click(function () {
+		    $(".modalSpace1").load("/editProfile", function () {
+		    	
+		    });
+		});
 
 	$("#managelogout").click(function() {
 		var surl = window.location.origin+'/';

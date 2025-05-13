@@ -154,6 +154,7 @@ function loginValidation() {
 				localStorage.setItem("userId", response.id);
 				localStorage.setItem("role", response.role);
 				localStorage.setItem("userName", response.userName);
+				localStorage.setItem("profilePicture", response.profilePicture);
 								
 				if($("#role").val()=='ADMIN'){
 					var surl = '<%=request.getContextPath()%>/home';

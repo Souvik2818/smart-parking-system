@@ -19,6 +19,7 @@
                  					 <th scope="col">Check-in Time</th>
                						 <th scope="col">Check-out Time</th>
               						 <th scope="col">Booking Type</th>
+									 <th scope="col">Payment Amount</th>
                						 <th scope="col">Status</th>
               						 <th scope="col">Action</th>
 									

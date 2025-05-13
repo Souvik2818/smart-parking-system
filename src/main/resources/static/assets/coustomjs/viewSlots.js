@@ -1,59 +1,68 @@
-var table;
 
 function getSlotData() {
     $.ajax({
-        url: "/getAllParking",
-        method: "GET",
-        success: function(response) {
-            console.log("Fetched slots:", response);
-            generateSlotTable(response);
+        url: "/getAllParking", // Backend endpoint for fetching slots
+        type: 'GET',
+        success: function (response) {
+            console.log("Slots fetched successfully", response);
+            
+            // Filter only slots with status 'vacant'
+            var vacantSlots = response.filter(function (slot) {
+                return slot.status && slot.status.toLowerCase() === "vacant";
+            });
+
+            generateRoomCards(vacantSlots);
         },
-        error: function(xhr, status, error) {
-            console.error("Error fetching slots:", error);
+        error: function (xhr, status, error) {
+            console.log("Error fetching slots", error);
+            alert("Error fetching available slots.");
         }
     });
 }
 
-function generateSlotTable(slotJson) {
-    loadSlotTable(slotJson);
+// Function to generate room cards with images
+function generateRoomCards(roomJson1) {
+    loadRoomCards(roomJson1);
 }
 
-function loadSlotTable(slotJson) {
-    var tableHTML = "";
-    var sl = 1;
-    $.each(slotJson, function(i, item) {
-        if (item.status !== "Vacant") return;
 
-        tableHTML += '<tr>' +
-            '<td>' + sl + '</td>' +
-            '<td>' + item.slotNumber + '</td>' +
-            '<td>' + item.location + '</td>' +
-            '<td>' + item.status + '</td>' +
-            '<td>' + item.vehicleCategory + '</td>' +
-            '<td>' + item.vehicleType + '</td>' +
-            '<td>' + item.price + '</td>' +
-            '<td>' +
+
+// Function to load room cards with images
+function loadRoomCards(roomJson1) {
+    var cardsHTML = "";
+
+    $.each(roomJson1, function (i, item1) {
+        // Use a default or room-specific image (You can store room images URLs in the room data)
+        var slotImage = item1.slotImage || "/assets/img/BASEMENT/B1.jpg";  // If no image exists, use a default image
+
+        cardsHTML += '<div class="col-md-4 mb-4">' +
+            '<div class="card shadow-sm">' +
+            '<img src="' + slotImage + '" class="card-img-top" alt="Room Image">' +
+            '<div class="card-body">' +
+            '<h5 class="card-title" style="margin-bottom: 0px;">Slot No: ' + item1.slotNumber + '</h5>' +
+            '<p class="card-text" style="margin-bottom: 0px;"><strong>Vehicle-Type:</strong> ' + item1.vehicleType + '</p>' +
+            '<p class="card-text" style="margin-bottom: 0px;"><strong>Vehicle-Type:</strong> ' + item1.vehicleCategory + '</p>' +
+            '<p class="card-text" style="margin-bottom: 0px;"><strong>Location:</strong> ' + item1.location + '</p>' +
+            '<p class="card-text" ><strong>Price:</strong> ' + item1.price + ' per Hour</p>' +
 			'<button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm book_now_btn" ' +
-			'data-price="' + item.price + '" ' +
-			'data-id="' + item.slotId + '" ' +
-			'data-vehicletype="' + item.vehicleType + '" ' +
-			'data-vehiclecategory="' + item.vehicleCategory + '">' +
-			'<i class="fa fa-car mr-1"></i> Book Now</button>'
-            '</td>' +
-			
-        '</tr>';
-        sl++;
+			    'data-price="' + item1.price + '" ' +
+			    'data-id="' + item1.slotId + '" ' +
+			    'data-vehicletype="' + item1.vehicleType + '" ' +
+			    'data-vehiclecategory="' + item1.vehicleCategory + '">' +
+			    '<i class="fa fa-car mr-1"></i> Book Now</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
     });
 
-
-    if (table) table.destroy();
-    $("#slotList tbody").html(tableHTML);
-    table = $('#slotList').DataTable();
-
-    $(".book_now_btn").unbind("click").click(function () {
-        bookSlot(this);
-    });
+    // Insert the generated cards HTML into the roomContainer
+    $("#roomContainer").html(cardsHTML);
+	$(".book_now_btn").unbind("click").click(function () {
+	        bookSlot(this);
+	    });
 }
+ 
+
 
 function bookSlot(obj) {
     var bookid = $(obj).attr("data-id");
@@ -112,9 +121,3 @@ function Bookingslot(obj) {
          }
      });
 }
-
-
-
-
-
-

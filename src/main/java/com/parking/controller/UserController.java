@@ -89,19 +89,24 @@ public class UserController {
 
 	}
 	
-	@RequestMapping(value = "/updateuser_Ajax", method = RequestMethod.PUT)
-	public ResponseEntity<?> updateUser(@RequestParam("id") String id, @RequestBody UserinfoClientPojo clientData) throws Exception {
+	@RequestMapping(value = "/updateuser_Ajax", method = RequestMethod.POST)
+	public ResponseEntity<?> updateUser(@RequestBody UserinfoClientPojo clientData) throws Exception {
 
+	    // Assuming the user ID comes with the data
+	    String userId = clientData.getIds();
+	    if (userId == null) {
+	        return new ResponseEntity<String>("User ID is missing", HttpStatus.BAD_REQUEST);
+	    }
 
-		clientData.setIds(id);
-		User userinstance = userService.updateUser(clientData);
-		
-		if (Objects.nonNull(userinstance)) {
-			return new ResponseEntity<User>(userinstance, HttpStatus.OK);
-		} else {
-			return new ResponseEntity<String>("Not save", HttpStatus.BAD_REQUEST);
-		}
+	    User userInstance = userService.updateUser(clientData);
+
+	    if (Objects.nonNull(userInstance)) {
+	        return new ResponseEntity<User>(userInstance, HttpStatus.OK);
+	    } else {
+	        return new ResponseEntity<String>("Not saved", HttpStatus.BAD_REQUEST);
+	    }
 	}
+
 
 	@RequestMapping(value = "/deleteUser_Ajax", method = RequestMethod.GET)
 	public ResponseEntity<?> deleteUser(@RequestParam("id") String id) {

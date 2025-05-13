@@ -9,10 +9,18 @@ public class ParkingSlotPojo {
 	 private String vehicleCategory;
 	 private String vehicleType;
 	 private String price;
+	 private String slotImage;
 	 
 	 
 	 
-	 
+	
+	public String getSlotImage() {
+		return slotImage;
+	}
+	public void setSlotImage(String slotImage) {
+		this.slotImage = slotImage;
+	}
+	
 	public String getVehicleCategory() {
 		return vehicleCategory;
 	}
@@ -55,8 +63,4 @@ public class ParkingSlotPojo {
 	public void setStatus(String status) {
 		this.status = status;
 	}
-	
-	 
-	 
-
 }

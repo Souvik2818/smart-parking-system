@@ -45,6 +45,15 @@ public class User implements Serializable{
 	@Column(name = "userName",length=100)
 	private String userName;
 	
+	@Column(name = "profilePicture",length=100)
+	private String profilePicture;
+	
+	public String getProfilePicture() {
+		return profilePicture;
+	}
+	public void setProfilePicture(String profilePicture) {
+		this.profilePicture = profilePicture;
+	}
 	@Column(name = "email",length=100)
 	private String email;
 	@Column(name = "password",length=50)

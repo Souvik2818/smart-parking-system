@@ -53,11 +53,12 @@
                     <label for="slotId">SlotId</label>
                     <input type="text" class="form-control" id="slotId" name="slotId" required readonly>
                 </div>
+				
+				<div class="form-group">
+				    <label for="Price">Price</label>
+				    <input type="text" val="" class="form-control" id="price" name="Price" readonly>
+				    </div>
 
-                <div class="form-group">
-                    <label for="bookingTime">Booking Time</label>
-                    <input type="datetime-local" class="form-control" id="bookingTime" name="bookingTime" required>
-                </div>
 
                 <div class="form-group">
                     <label for="checkInTime">Check-In Time</label>
@@ -68,26 +69,6 @@
                     <label for="checkOutTime">Check-Out Time</label>
                     <input type="datetime-local" class="form-control" id="checkOutTime" name="checkOutTime" required>
                 </div>
-				
-				<div class="form-group">
-				    <label for="bookingType">Booking Type</label>
-				    <select class="form-control" id="bookingType" name="bookingType" required>
-				        <option value="">-- Select Booking Type --</option>
-				        <option value="Online">Online</option>
-				        <option value="Offline">Offline</option>
-				    </select>
-				</div>
-
-
-                <div class="form-group">
-                    <label for="status">Status</label>
-                    <select class="form-control" id="status" name="status" required>
-                        <option value="">-- Select Status --</option>
-                        <option value="Check-In">Check-In</option>
-                        <option value="Check-Out">Check-Out</option>
-                        <option value="Cancelled">Cancelled</option>
-                    </select>
-                </div>
 
                 <div class="form-group">
                     <label for="vehicleNumber">Vehicle Number</label>
@@ -96,25 +77,17 @@
 				
 				<div class="form-group">
 				                   <label for="vehicleCategory">Vehicle Category</label>
-				                   <select class="form-control" id="vehicleCategory" name="vehicleCategory" required>
-				                       <option value="">-- Select Type --</option>
-				                       <option value="EV">EV</option>
-				                       <option value="NON-EV">NON-EV</option>
-				                   </select>
-				               </div>
+								   <input type="text" val="" class="form-control" id="vehiclecategory" name="vehicleCategory"  readonly>
+							     </div>
 
                 <div class="form-group">
                     <label for="vehicleType">Vehicle Type</label>
-                    <select class="form-control" id="vehicleType" name="vehicleType" required>
-                        <option value="">-- Select Type --</option>
-                        <option value="2-Wheeler">Two Wheeler</option>
-                        <option value="4-Wheeler">Four Wheeler</option>
-                    </select>
-                </div>
+					<input type="text" val="" class="form-control" id="vehicleType" name="vehicleType" readonly>
+               </div>
 
                 <div class="form-group">
                     <label for="paymentAmount">Payment Amount</label>
-                    <input type="number" step="0.01" class="form-control" id="paymentAmount" name="paymentAmount" required>
+                    <input type="number" val="" step="0.01" class="form-control" id="paymentAmount" name="paymentAmount" readonly>
                 </div>
 
                 <div class="form-group">
