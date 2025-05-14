@@ -35,8 +35,6 @@ public  class BookingServiceImpl implements BookingService {
 	   
 	    public BookingServiceImpl() {
 	    }
-
-
 	    
 	    @Override
 	    public Booking createBooking(BookingRequestPojo bookingPojo) {
@@ -80,9 +78,6 @@ public  class BookingServiceImpl implements BookingService {
 	        }
 	        return null;
 	    }
-	
-
-	    
 	    public List<Booking> getAllBookings(){
 	    	
 	    	try {

@@ -65,7 +65,6 @@ public class BookingController {
 	     }
 	 }
 
-
 	    @RequestMapping("/getAllBookings")
 	    public ResponseEntity<?> getAllBookings() {
 	        List<Booking> slots = bookingService.getAllBookings();

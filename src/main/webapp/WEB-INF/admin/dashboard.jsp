@@ -5,7 +5,7 @@
                 <img src="/assets/img/profile.jpg" class="img-fluid rounded-circle" alt="Admin" width="60">
             </div>
             <div class="col-md-11">
-                <h4 class="mb-0">Welcome, <span class="text-primary">Ankit</span> </h4>
+                <h4 class="mb-0">Welcome, <span class="text-primary">Souvik</span> </h4>
                 <p class="text-muted mb-0">You have full access to Manage Slots, bookings, and users.</p>
 				
             </div>
@@ -36,7 +36,7 @@
               <h5 class="card-title">Total Parking Slots</h5>
               <h3 id="roomCount">0</h3>
             </div>
-           <i class="fas fa-parking"></i>
+           <i class="fas fa-parking fa-3x"></i>
           </div>
         </div>
       </div>

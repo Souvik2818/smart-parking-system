@@ -261,6 +261,7 @@ function slotValidation() {
 $(document).ready(function() {
     getSlotData();
 });
+
 function saveBooking(slotId, vehicleType) {
     // Set vehicleType field with the passed value
     $("#vehicleType").val(vehicleType);

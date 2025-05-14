@@ -54,14 +54,14 @@
                             <!-- Username -->
                             <div class="mb-3">
                                 <label class="small mb-1" for="inputUsername">Username (how your name will appear to other users)</label>
-                                <input class="form-control" id="userName" type="text" placeholder="Enter your username" value="username">
+                                <input class="form-control" id="userName" type="text" placeholder="Enter your username" value="">
                             </div>
 
                             <!-- Name Row -->
                             <div class="row gx-3 mb-3">
                                 <div class="col-md-4">
                                     <label class="small mb-1" for="inputFirstName">First name</label>
-                                    <input class="form-control" id="inputFirstName" type="text" placeholder="Enter your first name" value="Valerie">
+                                    <input class="form-control" id="inputFirstName" type="text" placeholder="Enter your first name" value="">
                                 </div>
                                 <div class="col-md-4">
                                     <label class="small mb-1" for="inputMiddleName">Middle name</label>
@@ -69,21 +69,21 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="small mb-1" for="inputLastName">Last name</label>
-                                    <input class="form-control" id="inputLastName" type="text" placeholder="Enter your last name" value="Luna">
+                                    <input class="form-control" id="inputLastName" type="text" placeholder="Enter your last name" value="">
                                 </div>
                             </div>
 
                             <!-- Email -->
                             <div class="mb-3">
                                 <label class="small mb-1" for="inputEmailAddress">Email address</label>
-                                <input class="form-control" id="userEmail" type="email" placeholder="Enter your email address" value="name@example.com">
+                                <input class="form-control" id="userEmail" type="email" placeholder="Enter your email address" value="">
                             </div>
 
                             <!-- Other Details -->
                             <div class="row gx-3 mb-3">
                                 <div class="col-md-6">
                                     <label class="small mb-1" for="inputPhone">Mobile Number</label>
-                                    <input class="form-control" id="mobileno" type="tel" placeholder="Enter your phone number" value="555-123-4567">
+                                    <input class="form-control" id="mobileno" type="tel" placeholder="Enter your phone number" value="">
                                 </div>
                                 <div class="col-md-6">
                                     <label class="small mb-1" for="dateofbirth">Date Of Birth</label>
