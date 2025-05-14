@@ -32,7 +32,7 @@ public class UserController {
 	}
 	
 
-	@RequestMapping("/dashboard")
+	@RequestMapping("/adminDashboard")
 	public String dashboard() {
 		return "admin/dashboard";
 	}

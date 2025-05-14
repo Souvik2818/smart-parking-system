@@ -6,7 +6,7 @@
 				<div class="container-fluid">
 					
 					<div class="nav-item nav-text">
-							<h1 >Smart Parking System</h1>
+						<img src="/assets/img/AS.jpg" alt="A&S Parking Services Logo" style="height: 60px; width: 250px;">
 						</div>
 						
 					<ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
@@ -72,13 +72,13 @@
 											<div class="u-text">
 																						<h4 id="profileUserName1">Guest</h4>
 																					    <p class="text-muted" id="profileUserRole1">User</p>
-																				        <a href="#" class="btn btn-xs btn-secondary btn-sm">View Profile</a>
+																				       
 																						</div>
 																					</div>
 									</li>
 									<li>
 										<div class="dropdown-divider"></div>
-										<a class="dropdown-item" href="#">Edit Profile</a>
+										
 										<div class="dropdown-divider"></div>
 										<a class="dropdown-item"id="managelogout" onclick="logoutAndRedirect()">Logout</a>
 									</li>

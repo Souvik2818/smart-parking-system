@@ -67,7 +67,7 @@
                                     <div class="u-text">
                                         <h4 id="profileUserName1">Guest</h4>
                                         <p class="text-muted" id="profileUserRole1">User</p>
-                                        <a href="#" class="btn btn-xs btn-secondary btn-sm">View Profile</a>
+                                       
                                     </div>
                                 </div>
                             </li>

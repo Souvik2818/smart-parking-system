@@ -35,6 +35,14 @@ $(document).ready(function() {
 		    	
 		    });
 		});
+		
+	$("#manageDashboard").click(function () {
+			 $(".modalSpace1").load("/adminDashboard", function () {
+			    	
+			  });
+		});
+
+    		
 
 	$("#managelogout").click(function() {
 		var surl = window.location.origin+'/';

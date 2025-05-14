@@ -1,64 +1,106 @@
-<div class="container">
-	<div class="row">
-		<div class="col-sm">
-			<a href="javascript:" title="SLOT1" id="SLOT1">
-				<div class="card text-white bg-primary mb-3"
-					style="max-width: 18rem;">
-					<div class="card-header">slot-1</div>
-					<div class="card-body">
-						<table style="width: 100%">
-							<tr>
-								<td>SLOT-Booking</td>
-								<td id="booked1"></td>
-							</tr>
-							<tr>
-								<th>SLOT-Remaining</th>
-								<th id="remaining1"></th>
-
-							</tr>
-						</table>
-						<h1></h1>
-						</br>
-						<h1></h1>
-						</br>
-						<h1></h1>
-						<h1></h1>
-						<h1></h1>
-					</div>
-				</div>
-			</a>
-		</div>
-		<div class="col-sm">
-			<a href="javascript:" title="SLOT2" id="SLOT2">
-				<div class="card text-white bg-secondary mb-3"
-					style="max-width: 18rem;">
-					<div class="card-header">Slot-2</div>
-					<div class="card-body">
-						<table style="width: 100%">
-							<tr>
-								<td>SLOT-Booking</td>
-								<td id="booked2"></td>
-							</tr>
-							<tr>
-								<th>SLOT-Remaining</th>
-								<th id="remaining2"></th>
-
-							</tr>
-						</table>
-						<h1></h1>
-						</br>
-						<h1></h1>
-						</br>
-						<h1></h1>
-						<h1></h1>
-						<h1></h1>
-					</div>
-				</div>
-			</a>
-		</div>
-	
-	</div>
+<div class="container mt-4">
+    <div class="card shadow-lg rounded p-4 bg-light">
+        <div class="row align-items-center">
+            <div class="col-md-1 text-center">
+                <img src="/assets/img/profile.jpg" class="img-fluid rounded-circle" alt="Admin" width="60">
+            </div>
+            <div class="col-md-11">
+                <h4 class="mb-0">Welcome, <span class="text-primary">Ankit</span> </h4>
+                <p class="text-muted mb-0">You have full access to Manage Slots, bookings, and users.</p>
+				
+            </div>
+        </div>
+    </div>
 </div>
-<%-- <script
-	src="<%=request.getContextPath()%>/assets/coustomjs/dashboard.js"></script> --%>
-<div class="modalSpace1"></div>
+<div class="container mt-4">
+    <div class="row">
+  
+      <!-- Users Card -->
+      <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+              <h5 class="card-title text-white ">Total Users</h5>
+              <h3 id="userCount">0</h3>
+            </div>
+            <i class="fas fa-users fa-3x"></i>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Rooms Card -->
+      <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+              <h5 class="card-title">Total Parking Slots</h5>
+              <h3 id="roomCount">0</h3>
+            </div>
+           <i class="fas fa-parking"></i>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Bookings Card -->
+      <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+              <h5 class="card-title">Total Bookings</h5>
+              <h3 id="bookingCount">0</h3>
+            </div>
+            <i class="fas fa-calendar-check fa-3x"></i>
+          </div>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    $.get("/getAllUsers", function(users) {
+        $("#userCount").text(users.length);
+    });
+
+    $.get("/getAllParking", function(rooms) {
+        $("#roomCount").text(rooms.length);
+    });
+
+    $.get("/getAllBookings", function(bookings) {
+        $("#bookingCount").text(bookings.length);
+    });
+});
+
+</script>
+
+<!-- Add styles for seats -->
+<style>
+.seat {
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    margin: 10px;
+    text-align: center;
+    line-height: 60px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 30px;
+}
+
+.seat.available {
+    background-color: #28a745;  /* Green for available rooms */
+    color: white;
+}
+
+.seat.booked {
+    background-color: #6c757d;  /* Grey for booked rooms */
+    color: white;
+}
+
+.seat.selected {
+    background-color: rgb(27, 27, 30);
+    color: white;
+}
+</style>

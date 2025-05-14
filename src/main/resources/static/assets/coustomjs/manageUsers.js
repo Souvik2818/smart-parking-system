@@ -94,49 +94,35 @@ function deleteUser(obj) {
 	})
 }
 function updateUser() {
+    var reqData = {
+        ids: selectedUser.id, // ✅ make sure to pass 'ids' if your POJO expects this
+        role: $("#role").val(),
+        firstName: $("#fname").val(),
+        middleName: $("#mname").val(),
+        lastName: $("#lname").val(),
+        email: $("#email").val(),
+        password: $("#password").val(),
+        dob: $("#dob").val(),
+        mobile: $("#mobile").val(),
+        gender: $("#gender").val()
+    };
 
-	var reqData = {
-			role : $("#role").val(),//
-			firstName : $("#fname").val(),
-			middleName:$("#mname").val(),
-			lastName : $("#lname").val(),
-			userName : $("#Uname").val(),
-			enabled: 0,
-			email : $("#email").val(),
-			password : $("#password").val(),
-			dob : $("#dob").val(),
-			mobile : $("#mobile").val(),
-			gender : $("#gender").val()
-			
-		}
-		$.ajax({
-			type : "PUT",
-			url : "updateuser_Ajax?id="+ selectedUser.id,
-			cache : false,
-			dataType : "json",
-			data : JSON.stringify(reqData),
-			contentType : 'application/json',
-			success : function(response) {
-				alert("User Update Successfully, Thank You...");
-				$("#updateUser").modal("hide");
-				getUserData();
-			},
-			error : function(xhr, status, error) {
-				if (xhr.status === 400) { // Validation errors
-					let errors = xhr.responseJSON;
-					console.log("Validation Errors:", errors); 
-					$(".error-message").text(""); // Clear previous errors
-					console.log("Received errors:", errors);
-
-					$.each(errors, function (key, value) {
-						console.log(value);
-						$("#" + key + "Error").text(value); // Show errors next to fields
-					});
-				} else {
-					alert(xhr.responseJSON.error || "An error occurred. Please try again.");
-				}
-			}
-		})
+    $.ajax({
+        type: "POST", // ✅ now using POST
+        url: "updateuser_Ajax", // ✅ no need for ?id=... in URL
+        dataType: "json",
+        contentType: 'application/json',
+        data: JSON.stringify(reqData),
+        success: function(response) {
+            alert("User updated successfully!");
+            $("#updateUser").modal("hide");
+            getUserData();
+        },
+        error: function(xhr, status, error) {
+            console.error("Error updating user:", xhr.responseText);
+            alert("Update failed. Check console for details.");
+        }
+    });
 }
 function getUserDetails(userId){
 	$.ajax({

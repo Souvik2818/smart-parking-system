@@ -21,13 +21,7 @@
 			<!-- Navigation Menu -->
 			<ul class="nav nav-primary">
 
-				<!-- Dashboard -->
-				<li class="nav-item active" id="navDashboard">
-					<a href="#">
-						<i class="fas fa-home"></i>
-						<p>Dashboard</p>
-					</a>
-				</li>
+				
 
 				<!-- View Slots -->
 				<li class="nav-item" id="navViewSlots">

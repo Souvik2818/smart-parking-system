@@ -38,10 +38,7 @@
 							SIGNUP</button>
 					</div>
 
-					<!-- </form> -->
-					<div class="forgot">
-						<a href="#">Forgot your password?</a>
-					</div>
+					
 				</div>
 
 			</div>

@@ -111,47 +111,47 @@ public  class BookingServiceImpl implements BookingService {
 	 }
 
 	  
-public Booking updateBooking(BookingRequestPojo Bookingpojo) {
-	try {
-		Optional<Booking> bookingOpt = bookingRepository.findById(Bookingpojo.getId());
-		if (bookingOpt.isPresent()) {
-			Booking bookingInstance = bookingOpt.get();
-			System.out.println(Bookingpojo.getSlotId());
-			System.out.println(Bookingpojo.getUserId());
-			//Fetch User and Slot entities from DB before setting them
-			User user = userRepository.findById(Bookingpojo.getUserId())
-					.orElseThrow(() -> new RuntimeException("User not found"));
-			ParkingSlot slot = parkingSlotRepository.findById(Bookingpojo.getSlotId())
-					.orElseThrow(() -> new RuntimeException("Slot not found"));
-			
-			//Set User and Slot in bookingInstance
-			bookingInstance.setUser(user);
-			bookingInstance.setParkingSlot(slot);
-		
-			bookingInstance.setBookingTime(Bookingpojo.getBookingTime());
-			bookingInstance.setCheckInTime(Bookingpojo.getCheckInTime());
-			bookingInstance.setCheckOutTime(Bookingpojo.getCheckOutTime());
-			bookingInstance.setStatus(Bookingpojo.getStatus());
-			bookingInstance.setVehicleNumber(Bookingpojo.getVehicleNumber());
-			bookingInstance.setVehicleCategory(Bookingpojo.getVehicleCategory());
-			bookingInstance.setVehicleType(Bookingpojo.getVehicleType());
-			bookingInstance.setBookingType(Bookingpojo.getBookingType());
-			bookingInstance.setPaymentAmount(Bookingpojo.getPaymentAmount());
-			bookingInstance.setPaymentMode(Bookingpojo.getPaymentMode());
-			bookingInstance.setSlotNumber(Bookingpojo.getSlotNumber());
-			
-			System.out.println(bookingInstance);
-			bookingInstance = bookingRepository.save(bookingInstance);
-			return bookingInstance;
-		} else {
-			return null;
+	 public Booking updateBooking(BookingRequestPojo Bookingpojo) {
+			try {
+				Optional<Booking> bookingOpt = bookingRepository.findById(Bookingpojo.getId());
+				if (bookingOpt.isPresent()) {
+					Booking bookingInstance = bookingOpt.get();
+					System.out.println(Bookingpojo.getSlotId());
+					System.out.println(Bookingpojo.getUserId());
+					//Fetch User and Slot entities from DB before setting them
+					User user = userRepository.findById(Bookingpojo.getUserId())
+							.orElseThrow(() -> new RuntimeException("User not found"));
+					ParkingSlot slot = parkingSlotRepository.findById(Bookingpojo.getSlotId())
+							.orElseThrow(() -> new RuntimeException("Slot not found"));
+					
+					//Set User and Slot in bookingInstance
+					bookingInstance.setUser(user);
+					bookingInstance.setParkingSlot(slot);
+				
+					bookingInstance.setBookingTime(Bookingpojo.getBookingTime());
+					bookingInstance.setCheckInTime(Bookingpojo.getCheckInTime());
+					bookingInstance.setCheckOutTime(Bookingpojo.getCheckOutTime());
+					bookingInstance.setStatus(Bookingpojo.getStatus());
+					bookingInstance.setVehicleNumber(Bookingpojo.getVehicleNumber());
+					bookingInstance.setVehicleCategory(Bookingpojo.getVehicleCategory());
+					bookingInstance.setVehicleType(Bookingpojo.getVehicleType());
+					bookingInstance.setBookingType(Bookingpojo.getBookingType());
+					bookingInstance.setPaymentAmount(Bookingpojo.getPaymentAmount());
+					bookingInstance.setPaymentMode(Bookingpojo.getPaymentMode());
+					bookingInstance.setSlotNumber(Bookingpojo.getSlotNumber());
+					
+					System.out.println(bookingInstance);
+					bookingInstance = bookingRepository.save(bookingInstance);
+					return bookingInstance;
+				} else {
+					return null;
+				}
+			}catch (Exception e) {
+				
+				e.printStackTrace();
+				return null;
+			}
 		}
-	}catch (Exception e) {
-		
-		e.printStackTrace();
-		return null;
-	}
-}
 	    @Override
 	    public boolean deleteBooking(BookingRequestPojo Bookingpojo ) {
 	        try {
