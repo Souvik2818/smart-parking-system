@@ -114,13 +114,17 @@ public  class BookingServiceImpl implements BookingService {
 					System.out.println(Bookingpojo.getSlotId());
 					System.out.println(Bookingpojo.getUserId());
 					//Fetch User and Slot entities from DB before setting them
-					User user = userRepository.findById(Bookingpojo.getUserId())
-							.orElseThrow(() -> new RuntimeException("User not found"));
+					if(Bookingpojo.getUserId()!=null) {
+						User user = userRepository.findById(Bookingpojo.getUserId())
+								.orElseThrow(() -> new RuntimeException("User not found"));
+						bookingInstance.setUser(user);
+					}
+					
 					ParkingSlot slot = parkingSlotRepository.findById(Bookingpojo.getSlotId())
 							.orElseThrow(() -> new RuntimeException("Slot not found"));
 					
 					//Set User and Slot in bookingInstance
-					bookingInstance.setUser(user);
+				;
 					bookingInstance.setParkingSlot(slot);
 				
 					bookingInstance.setBookingTime(Bookingpojo.getBookingTime());
