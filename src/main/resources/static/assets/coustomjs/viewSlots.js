@@ -106,7 +106,7 @@ function Bookingslot(obj) {
 		}
 	
 	console.log(reqData);
-	alert(JSON.stringify(reqData));
+	
 	 $.ajax({
          type: "POST",
          url: "/createBooking",

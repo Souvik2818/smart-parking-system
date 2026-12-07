@@ -137,8 +137,17 @@ public class UserinfoClientPojo {
 	private String gender;
 	private String ids;
 	
+	private String profilePicture;
 	
 	
+	public String getProfilePicture() {
+		return profilePicture;
+	}
+
+	public void setProfilePicture(String profilePicture) {
+		this.profilePicture = profilePicture;
+	}
+
 	public String getIds() {
 		return ids;
 	}

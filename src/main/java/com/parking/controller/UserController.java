@@ -92,6 +92,7 @@ public class UserController {
 	@RequestMapping(value = "/updateuser_Ajax", method = RequestMethod.POST)
 	public ResponseEntity<?> updateUser(@RequestBody UserinfoClientPojo clientData) throws Exception {
 
+		
 	    // Assuming the user ID comes with the data
 	    String userId = clientData.getIds();
 	    if (userId == null) {

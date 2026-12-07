@@ -56,14 +56,14 @@
                 <li class="nav-item dropdown hidden-caret">
                     <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
                         <div class="avatar-sm">
-                            <img src="../assets/img/profile.jpg" alt="..." class="avatar-img rounded-circle">
+                            <img src="../assets/img/profile.jpg" id="profilephoto"alt="..." class="avatar-img rounded-circle">
                         </div>
                     </a>
                     <ul class="dropdown-menu dropdown-user animated fadeIn">
                         <div class="dropdown-user-scroll scrollbar-outer">
                             <li>
                                 <div class="user-box">
-                                    <div class="avatar-lg"><img src="../assets/img/profile.jpg" alt="image profile" class="avatar-img rounded"></div>
+                                    <div class="avatar-lg"><img src="../assets/img/profile.jpg" id="profilephoto1"alt="image profile" class="avatar-img rounded"></div>
                                     <div class="u-text">
                                         <h4 id="profileUserName1">Guest</h4>
                                         <p class="text-muted" id="profileUserRole1">User</p>
@@ -90,6 +90,7 @@
     $(document).ready(function () {
         let userName = localStorage.getItem("userName");
         let userRole = localStorage.getItem("role");
+		let profile=localStorage.getItem("profilePicture");
 
         if (userName) {
             $("#profileUserName1").text(userName);
@@ -97,5 +98,9 @@
         if (userRole) {
             $("#profileUserRole1").text(userRole);
         }
+		if (profile) {
+											$("#profilephoto").attr("src",profile);
+											$("#profilephoto1").attr("src",profile);
+										}
     });
 </script>

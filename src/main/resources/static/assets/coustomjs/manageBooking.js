@@ -60,7 +60,7 @@ function loadBookingTable(data) {
     }
 
     $("#bookinglists tbody").html(tableHTML);
-    table = $('#bookinglists').DataTable();
+    
 
     $(".booking_edit_btn").off("click").on("click", function () {
         openUpdateBookingModal(this);

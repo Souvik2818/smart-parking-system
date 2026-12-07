@@ -157,11 +157,22 @@ public  class BookingServiceImpl implements BookingService {
 	            Optional<Booking> bookingOpt = bookingRepository.findById(Bookingpojo.getId());
 	            
 	            if (bookingOpt.isPresent()) {
-	                bookingRepository.delete(bookingOpt.get());
-	                return true;
-	            } else {
-	            	return false;
-	            }
+	    			Booking bookingInstance = bookingOpt.get();
+	    			ParkingSlot slot =bookingInstance.getParkingSlot();
+
+	    			
+					
+						ParkingSlot slotinfo = parkingSlotRepository.findById(slot.getSlot_id())
+								.orElseThrow(() -> new RuntimeException("Slot not found"));
+						
+
+	    			slotinfo.setStatus("Vacant");
+
+	    			bookingRepository.delete(bookingInstance);
+	    			return true;
+	    		} else {
+	    			return false ;
+	    		}
 	        }catch (Exception e) {
 	        	return false;   }
 	        }

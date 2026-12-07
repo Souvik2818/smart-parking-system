@@ -44,12 +44,9 @@
 					<div class="page-inner py-3">
 						<div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
 							<div>
-								<h2 class="text-blue pb-2 fw-bold">Dashboard</h2>
+								<h2 class="text-blue pb-2 fw-bold">Parking Slots</h2>
 							</div>
-							<div class="ml-md-auto mb-4 py-2 py-md-0">
-								<a href="" class="btn btn-sm btn-border btn-blue btn-round mr-2"><i class="fa fa-home"></i></a>
-								<a href="#" class="btn btn-sm btn-border btn-blue btn-round mr-2">/ Dashboard</a>
-							</div>
+							
 						</div>
 					</div>
 				</div>

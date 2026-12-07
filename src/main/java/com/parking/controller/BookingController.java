@@ -1,12 +1,16 @@
 package com.parking.controller;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
+
+import javax.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,9 +18,13 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.lowagie.text.DocumentException;
 import com.parking.model.Booking;
 import com.parking.request.BookingRequestPojo;
 import com.parking.service.BookingService;
+import com.parking.service.InvoiceGenerator;
+import com.parking.service.impl.InvoiceGeneratorImpl;
+
 
 @Controller
 public class BookingController {
@@ -130,4 +138,21 @@ public class BookingController {
 	            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No booking available with this ID");
 	        }
 	    }
+	    @Autowired
+	    private InvoiceGenerator invoiceGenerator;
+	    @RequestMapping(value = "/admin/bookings/invoice/{id}", method = RequestMethod.GET)
+		public void generateInvoice(@PathVariable String id, HttpServletResponse response) throws IOException, DocumentException {
+
+			BookingRequestPojo bookingData = new BookingRequestPojo();
+			bookingData.setId(id);
+
+			Booking booking = bookingService.getBookingById(bookingData);
+
+			response.setContentType("application/pdf");
+			response.setHeader("Content-Disposition", "attachment; filename=invoice_" + id + ".pdf");
+
+			InvoiceGenerator invoiceGenerator = new InvoiceGeneratorImpl();
+
+			invoiceGenerator.generate(response, booking);
+		}
 }

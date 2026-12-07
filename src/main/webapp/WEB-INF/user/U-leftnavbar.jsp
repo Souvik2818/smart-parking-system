@@ -6,7 +6,7 @@
 			<!-- User Profile Section -->
 			<div class="user">
 				<div class="avatar-sm float-left mr-2">
-					<img src="../assets/img/profile.jpg" alt="Profile Picture" class="avatar-img rounded-circle">
+					<img src="../assets/img/profile.jpg" id="profilephoto3" alt="Profile Picture" class="avatar-img rounded-circle">
 				</div>
 				<div class="info">
 					<a data-toggle="collapse" href="#" aria-expanded="true">
@@ -52,6 +52,7 @@
 			$(document).ready(function () {
 				let userName = localStorage.getItem("userName");
 				let userRole = localStorage.getItem("role");
+				let profile=localStorage.getItem("profilePicture");
 
 				if (userName) {
 					$("#profileUserName").text(userName);
@@ -59,5 +60,8 @@
 				if (userRole) {
 					$("#profileUserRole").text(userRole);
 				}
+				if (profile) {
+									$("#profilephoto3").attr("src",profile);
+								}
 			});
 		</script>

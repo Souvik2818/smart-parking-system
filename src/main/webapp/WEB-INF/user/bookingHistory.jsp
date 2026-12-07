@@ -18,6 +18,7 @@
                   <th scope="col">Check-in Time</th>
                   <th scope="col">Check-out Time</th>
                   <th scope="col">Slot Number</th>
+				  <th scope="col">Invoice</th>
                 </tr>
               </thead>
                         <tbody>

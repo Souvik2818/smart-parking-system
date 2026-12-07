@@ -39,7 +39,7 @@
                     <div class="card-header">Profile Picture</div>
                     <div class="card-body text-center">
                         <img id="userProfileImage" src="" alt="Profile Picture" class="profile-picture mb-3">
-                        <div class="small font-italic text-muted mb-4">JPG or PNG no larger than 5 MB</div>
+                      
                         <input type="file" id="profilePicture" class="form-control" name="profilePicture" accept="image/*">
                     </div>
                 </div>
@@ -51,11 +51,7 @@
                     <div class="card-header">Account Details</div>
                     <div class="card-body">
                         <form>
-                            <!-- Username -->
-                            <div class="mb-3">
-                                <label class="small mb-1" for="inputUsername">Username (how your name will appear to other users)</label>
-                                <input class="form-control" id="userName" type="text" placeholder="Enter your username" value="">
-                            </div>
+                           
 
                             <!-- Name Row -->
                             <div class="row gx-3 mb-3">
@@ -126,7 +122,7 @@
 
     $(document).ready(function () {
         $("#ProfileSubmit").click(function () {
-            alert("Button clicked");
+           
 
             const userId = localStorage.getItem("userId");
             if (!userId) {
@@ -138,7 +134,7 @@
 
             var reqData = {
                 ids: userId,
-                userName: $("#userName").val(),
+                userName: $("#Uname").val(),
                 email: $("#userEmail").val(),
                 mobile: $("#mobileno").val(),
 				firstName: $("#inputFirstName").val(),
@@ -147,7 +143,7 @@
 				middleName: $("#inputMiddleName").val(),
 				role:"USER",
 				gender: $("#gender").val(),
-                profilePicturePath: profilePath
+                profilePicture: profilePath
             };
             console.log(reqData);
             $.ajax({

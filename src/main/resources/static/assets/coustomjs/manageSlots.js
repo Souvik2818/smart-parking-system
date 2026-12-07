@@ -50,7 +50,7 @@ function loadSlotTable(slotJson) {
         table.destroy();
 
     $("#slotList tbody").html(tableHTML);
-    table = $('#slotList').DataTable();
+    
 
     $(".slot_edit_btn").unbind("click").click(function() {
         openUpdateSlotModal(this);

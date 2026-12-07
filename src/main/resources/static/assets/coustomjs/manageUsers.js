@@ -45,7 +45,7 @@ function loadUserTable(userJson) {
 	if(table)
 		table.destroy();
 	$("#userList tbody").html(tableHTML);
-	table = $('#userList').DataTable();
+	
 	
 	$(".us_edit_btn").unbind("click");
 	

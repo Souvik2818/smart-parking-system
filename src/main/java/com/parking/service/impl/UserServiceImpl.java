@@ -71,6 +71,7 @@ public class UserServiceImpl implements UserService{
 	@Override
 	public User updateUser(UserinfoClientPojo userPojo) {
 		try {
+			System.out.println(userPojo.getProfilePicture());
 			Optional<User> userOpt = userRepository.findById(userPojo.getIds());
 			if (userOpt.isPresent()) {
 				User userInstance = userOpt.get();
@@ -83,6 +84,7 @@ public class UserServiceImpl implements UserService{
 				userInstance.setDob(userPojo.getDob());
 				userInstance.setMobile(userPojo.getMobile());
 				userInstance.setRole(userPojo.getRole());
+				userInstance.setProfilePicture(userPojo.getProfilePicture());
 				userInstance	= userRepository.save(userInstance);
 				return userInstance;
 			} else {
